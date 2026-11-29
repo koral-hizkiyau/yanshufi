@@ -49,7 +49,7 @@ The content follows the Israeli Ministry of Education's kindergarten curriculum:
 - 📚 **128 words**, each with a full syllable-unit breakdown, across 3 difficulty levels
 - 🔊 **Hebrew voice narration** using the device's voice (Web Speech API)
 - 📱 **Tablet-first**: works in landscape and portrait, with large touch targets for small hands
-- 📲 **PWA**: installable on the home screen, runs full-screen and works offline
+- 📲 **PWA**: installable on the home screen and runs full-screen
 - 💾 **Saved progress** in the browser (stars, stickers, owl outfits, decorating board)
 - 🧪 **Tested**: automated validation of every word, its spelling and its syllable breakdown, plus UI tests on several screen sizes
 
@@ -57,14 +57,14 @@ The content follows the Israeli Ministry of Education's kindergarten curriculum:
 
 - A single HTML file: vanilla HTML, CSS and JavaScript, with no frameworks and no build step
 - Custom SVG graphics (the owl and the hand), Canvas effects and Web Audio sound effects
-- Service Worker for offline support and a Web App Manifest for installation
+- Service Worker and Web App Manifest for installation as an app
 
 ## 🚀 Running locally
 
 ```bash
 # Option 1: open index.html in a browser
 
-# Option 2: run a local server (needed for installation and offline support)
+# Option 2: run a local server (needed for installing as an app)
 npx serve .
 ```
 
@@ -73,7 +73,7 @@ npx serve .
 ```
 ├── index.html            # The whole game
 ├── manifest.webmanifest  # App install settings
-├── sw.js                 # Service Worker (offline support)
+├── sw.js                 # Service Worker
 ├── icon-192.png          # App icons
 ├── icon-512.png
 ├── apple-touch-icon.png
