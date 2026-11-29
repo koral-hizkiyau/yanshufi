@@ -483,9 +483,13 @@ const GIFTS=[['🥇','neck'],['🏆','side2'],['🌟','side'],['💎','neck'],['
 st.owned=st.owned||[];st.wear=st.wear||{};st.spent=st.spent||0;
 const bal=()=>st.stars-st.spent;
 const slotOf=e=>{for(const c of SHOP)if(c.items.some(i=>i[0]===e))return c.slot;const g=GIFTS.find(g=>g[0]===e);return g?g[1]:'side'};
-const ACC_POS={top:[100,30,74],face:[100,90,104],neck:[100,146,40],side:[30,152,54],side2:[170,152,54]};
+const ACC_POS={top:[100,30,74],face:[100,90,104],neck:[100,146,40],side:[20,130,56],side2:[180,130,56]};
 function owlSVG(w,anim){const wear=st.wear||{};
-  const acc=Object.entries(wear).filter(([k,e])=>e&&ACC_POS[k]).map(([k,e])=>{const[x,y,f]=ACC_POS[k];return `<text x="${x}" y="${y}" font-size="${f}" text-anchor="middle" dominant-baseline="central">${e}</text>`}).join('');
+  const acc=Object.entries(wear).filter(([k,e])=>e&&ACC_POS[k]).map(([k,e])=>{const[x,y,f]=ACC_POS[k];
+    const t=`<text x="${x}" y="${y}" font-size="${f}" text-anchor="middle" dominant-baseline="central"${k==='side2'?` transform="translate(${2*x} 0) scale(-1 1)"`:''}>${e}</text>`;
+    // wing tip drawn over the handle so the owl holds the item
+    const grip=k==='side'?'<ellipse cx="40" cy="158" rx="12" ry="10" fill="#6f4327" transform="rotate(-30 40 158)"/>':k==='side2'?'<ellipse cx="160" cy="158" rx="12" ry="10" fill="#6f4327" transform="rotate(30 160 158)"/>':'';
+    return t+grip}).join('');
   return `<svg class="owlSvg${anim?' bob':''}" viewBox="0 -12 200 236" width="${w}" style="overflow:visible">
   <path d="M46 78 L50 28 L82 60 Z" fill="#6f4327"/><path d="M154 78 L150 28 L118 60 Z" fill="#6f4327"/>
   <ellipse cx="38" cy="142" rx="18" ry="42" fill="#6f4327" transform="rotate(14 38 142)"/>
