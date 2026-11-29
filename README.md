@@ -1,89 +1,86 @@
 <div align="center">
 
-<img src="icon-512.png" width="140" alt="ינשופי">
+<img src="icon-512.png" width="140" alt="Yanshufi">
 
-# 🦉 ינשופי מלמד
+# 🦉 Yanshufi – ינשופי מלמד
 
-**משחק לימודי לילדי גן (גיל 5–6) לתרגול חלוקת מילים לצירופים**
+**An educational Hebrew phonics game for kindergarten kids (ages 5–6)**
 
-[▶️ לשחק עכשיו](https://koral-hizkiyau.github.io/yanshufi/)
+[▶️ Play now](https://koral-hizkiyau.github.io/yanshufi/)
 
 </div>
 
 ---
 
-## 💡 על המשחק
+## 💡 About
 
-ינשופי הוא משחק שנבנה כדי לעזור לילדה בת 5 לתרגל **מודעות פונולוגית**, ובעיקר **חלוקת מילים לצירופים** (עיצור + תנועה). זו המיומנות שעליה עובדים בגן חובה לקראת כיתה א'.
+Yanshufi is a tablet-first web app that teaches young children **phonological awareness**, specifically how to split Hebrew words into **syllable units** (צירופים: a consonant plus a vowel). This is a key pre-reading skill practiced in kindergarten before first grade.
 
-המשחק מבוסס על תוכנית הלימודים של משרד החינוך: מבחינים בצירופים, מזהים את הצירוף הפותח ומחברים צירופים למילה. כל זה עטוף בחוויה משחקית עם כוכבים, מדבקות ופרסים, כדי שילדים ייהנו ללמוד.
+The content follows the Israeli Ministry of Education's kindergarten curriculum: hearing syllable units, identifying the opening unit, and blending units into words. All of it is wrapped in a playful experience with stars, stickers and rewards.
 
-> **צירוף** הוא עיצור + תנועה. עיצור בסוף מילה עומד לבד.
-> לדוגמה: שֶׁ-מֶ-שׁ = 3 צירופים, מְ-כוֹ-נִי-ת = 4 צירופים.
+> **Example:** שֶׁ-מֶ-שׁ (sun) = 3 units, מְ-כוֹ-נִי-ת (car) = 4 units
 
-## 🎮 המשחקים
+## 🎮 Mini-games
 
-| | משחק | מה עושים |
+| | Game | How it works |
 |---|---|---|
-| ✋ | **כמה חלקים?** | שומעים מילה ושמים מדבקה על אצבע לכל צירוף, בדיוק כמו בדפי העבודה בגן |
-| 🧩 | **מחברים חלקים** | שומעים את הצירופים בנפרד ומוצאים את התמונה המתאימה |
-| 🔢 | **מצאי את המספר** | מופיע מספר, ובוחרים מילה עם אותו מספר של צירופים |
-| 👂 | **הצירוף הראשון** | מוצאים מילה שמתחילה באותו צירוף (שֶׁמש ↔ שֶׁלג) |
+| ✋ | **How many parts?** | Hear a word and place a sticker on a finger for each syllable unit |
+| 🧩 | **Blend it** | Hear the units one by one and pick the matching picture |
+| 🔢 | **Find the number** | A number appears, and you pick the word with that many units |
+| 👂 | **First unit** | Find the word that starts with the same unit (שֶׁמש ↔ שֶׁלג) |
 
-## 🏆 מערכת התגמול
+## 🏆 Rewards
 
-- ⭐ **כוכבים** על כל תשובה נכונה
-- 📒 **8 אלבומי מדבקות** בנושאים שונים (ים, חלל, קסם, דינוזאורים…). מקבלים מדבקה כל 5 כוכבים
-- 🏅 **תעודת אלופה** עם שם הילדה ו-🎁 **שובר פרס** אמיתי מההורים בסוף כל אלבום
-- 👗 **הארון של ינשופי**: קונים בכוכבים כובעים, משקפיים וצעצועים ומלבישים את ינשופי
-- 🎨 **לוח קישוט**: מדביקים את המדבקות שנאספו על רקעים שונים (גן, ים, חלל, טירה, חדר)
+- ⭐ **Stars** for every correct answer
+- 📒 **8 themed sticker albums** (sea, space, magic, dinosaurs…), with a new sticker every 5 stars
+- 🏅 **A certificate** with the child's name and a 🎁 **prize voucher** for every completed album
+- 👗 **Yanshufi's wardrobe**: spend stars on hats, glasses and toys to dress up the owl
+- 🎨 **Decorating board**: place collected stickers on different scenes
 
-## 📸 צילומי מסך
+## 📸 Screenshots
 
 <div align="center">
-<img src="docs/home.png" width="45%" alt="מסך הבית"> <img src="docs/hand.png" width="45%" alt="כמה חלקים">
-<img src="docs/shop.png" width="45%" alt="הארון של ינשופי"> <img src="docs/decor.png" width="45%" alt="לוח הקישוט">
+<img src="docs/home.png" width="45%" alt="Home screen"> <img src="docs/hand.png" width="45%" alt="How many parts">
+<img src="docs/shop.png" width="45%" alt="Yanshufi's wardrobe"> <img src="docs/decor.png" width="45%" alt="Decorating board">
 </div>
 
-## ✨ תכונות
+## ✨ Features
 
-- 📚 **128 מילים** עם חלוקה מלאה לצירופים, ב-3 רמות קושי
-- 🔊 **הקראה בעברית** עם הקול של המכשיר (Web Speech API)
-- 📱 **מותאם לטאבלט**, לרוחב ולאורך, עם כפתורים גדולים לידיים קטנות
-- 📲 **PWA**: אפשר להתקין למסך הבית, נפתח במסך מלא ועובד גם בלי אינטרנט
-- 💾 **שמירת התקדמות** בדפדפן (כוכבים, מדבקות, בגדים ולוח הקישוט)
-- 🧪 **נבדק**: בדיקה אוטומטית של כל המילים, הצירופים והכתיב, ובדיקות ממשק בכמה גדלי מסך
+- 📚 **128 words**, each with a full syllable-unit breakdown, across 3 difficulty levels
+- 🔊 **Hebrew voice narration** using the device's voice (Web Speech API)
+- 📱 **Tablet-first**: works in landscape and portrait, with large touch targets for small hands
+- 📲 **PWA**: installable on the home screen, runs full-screen and works offline
+- 💾 **Saved progress** in the browser (stars, stickers, owl outfits, decorating board)
+- 🧪 **Tested**: automated validation of every word, its spelling and its syllable breakdown, plus UI tests on several screen sizes
 
-## 🛠️ טכנולוגיה
+## 🛠️ Tech stack
 
-- קובץ HTML אחד: HTML, CSS ו-JavaScript נקיים, בלי ספריות ובלי שלב בנייה
-- גרפיקה ב-SVG (ינשופי וכף היד), אפקטים ב-Canvas וצלילים ב-Web Audio
-- Service Worker לעבודה בלי אינטרנט ו-Web App Manifest להתקנה
+- A single HTML file: vanilla HTML, CSS and JavaScript, with no frameworks and no build step
+- Custom SVG graphics (the owl and the hand), Canvas effects and Web Audio sound effects
+- Service Worker for offline support and a Web App Manifest for installation
 
-## 🚀 הרצה
+## 🚀 Running locally
 
 ```bash
-# אפשרות 1: פשוט לפתוח את index.html בדפדפן
+# Option 1: open index.html in a browser
 
-# אפשרות 2: שרת מקומי (נדרש כדי שהתקנה כאפליקציה ועבודה בלי אינטרנט יפעלו)
+# Option 2: run a local server (needed for installation and offline support)
 npx serve .
 ```
 
-**פרסום ב-GitHub Pages:** ‏Settings ← Pages ← Branch: `main` / root ← Save
-
-## 📁 מבנה הפרויקט
+## 📁 Project structure
 
 ```
-├── index.html            # כל המשחק
-├── manifest.webmanifest  # הגדרות התקנה כאפליקציה
-├── sw.js                 # Service Worker לעבודה בלי אינטרנט
-├── icon-192.png          # אייקונים
+├── index.html            # The whole game
+├── manifest.webmanifest  # App install settings
+├── sw.js                 # Service Worker (offline support)
+├── icon-192.png          # App icons
 ├── icon-512.png
 ├── apple-touch-icon.png
-└── docs/                 # צילומי מסך
+└── docs/                 # Screenshots
 ```
 
-## 📄 זכויות יוצרים
+## 📄 License
 
-© 2026 קורל חזקיהו. כל הזכויות שמורות.
-אין להעתיק, לשנות או להפיץ את הפרויקט ללא אישור בכתב. ראו [LICENSE](LICENSE).
+© 2026 Koral Hizkiyau. All rights reserved.
+This project may not be copied, modified or distributed without written permission. See [LICENSE](LICENSE).
