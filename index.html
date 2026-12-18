@@ -245,6 +245,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
     <div class="owlTitle" id="owlTitle"></div>
     <h1>שלום! אני ינשופי</h1>
     <p class="sub">בואי נשחק עם מילים!</p>
+    <div class="settings" style="margin:0 0 16px">
+      <div class="set" id="voiceSet" style="display:none"><div class="setLabel">איזה קול?</div><div class="seg"><select class="voiceSel" id="voiceSel" style="font-family:inherit;font-size:17px;font-weight:700;border:none;background:transparent;padding:10px;max-width:220px;color:inherit"></select></div></div>
+      <div class="set"><div class="setLabel">כמה קשה?</div>
+        <div class="seg" id="lvlSeg"><button data-l="0">🐣 קל</button><button data-l="1">🐥 בינוני</button><button data-l="2">🦅 מאתגר</button></div></div>
+    </div>
     <div class="modes">
       <button class="mode m1" data-go="clap"><div class="ic">✋</div><div>כמה חלקים?<small>מדבקה על אצבע לכל חלק</small></div></button>
       <button class="mode m2" data-go="blend"><div class="ic">🧩</div><div>מחברים חלקים<small>שומעים חלקים, מוצאים תמונה</small></div></button>
@@ -252,11 +257,6 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
       <button class="mode m3" data-go="sound"><div class="ic">👂</div><div>הצירוף הראשון<small>מי מתחיל אותו דבר?</small></div></button>
     </div>
     <div class="row" style="width:100%;margin-top:14px;gap:12px"><button class="decorCard" data-go="decor" style="margin:0;flex:1">🎨 לוח הקישוט</button><button class="decorCard" data-go="shop" style="margin:0;flex:1;background:linear-gradient(135deg,#7209b7,#4cc9f0)">👗 הארון של ינשופי</button></div>
-    <div class="settings">
-      <div class="set" id="voiceSet" style="display:none"><div class="setLabel">איזה קול?</div><div class="seg"><select class="voiceSel" id="voiceSel" style="font-family:inherit;font-size:17px;font-weight:700;border:none;background:transparent;padding:10px;max-width:220px;color:inherit"></select></div></div>
-      <div class="set"><div class="setLabel">כמה קשה?</div>
-        <div class="seg" id="lvlSeg"><button data-l="0">🐣 קל</button><button data-l="1">🐥 בינוני</button><button data-l="2">🦅 מאתגר</button></div></div>
-    </div>
     
     
     <div class="voiceWarn" id="voiceWarn">🔇 לא נמצא במכשיר קול בעברית, אז ייתכן שהמילים לא יושמעו. אפשר שמבוגר יקרא בקול את המילה שמתחת לתמונה, או להוסיף קול עברי בהגדרות ההקראה של הטאבלט.</div>
@@ -431,7 +431,26 @@ function loadVoices(){const v=speechSynthesis.getVoices();heVoices=v.filter(x=>/
   const sel=$('voiceSel');if(sel){sel.innerHTML=heVoices.map(x=>`<option value="${x.name}">${x.name.replace(/Microsoft |Google |\(.*?\)/g,'').trim()||x.name}</option>`).join('');
     if(heVoice)sel.value=heVoice.name;$('voiceSet').style.display=heVoices.length>1?'flex':'none'}}
 let speakToken=0;
-function speak(text,rate=.85){return new Promise(res=>{
+/* ---- recorded voice (Ayala, Cartesia) with fallback to device speech ---- */
+const PH={'קיבלת מדבקה חדשה!':'new_sticker','וואו! השלמת את כל האלבום! כל הכבוד!':'album_done','צריך עוד כוכבים. בואי נשחק!':'need_stars','וואו! איזה יפה!':'so_pretty',
+ 'כַּמָּה צֵרוּפִים בַּמִּלָּה':'how_many','שִׂימִי מַדְבֵּקָה עַל אֶצְבַּע לְכָל חֵלֶק':'put_sticker','כִּמְעַט! בּוֹאִי נִסְפֹּר יַחַד':'almost','עַכְשָׁו אַתְּ!':'your_turn',
+ 'כל הכבוד!':'p1','נכון!':'p2','יופי!':'p3','מצוין!':'p4','נהדר!':'p5','מי מתחיל כמו':'who_starts','מתחיל אחרת. נסי שוב':'starts_diff','נסי שוב':'try_again',
+ 'זֶה':'this_is','נַקְשִׁיב שׁוּב':'listen_again','שָׁלוֹם! אֲנִי יַנְשׁוּפִי':'hello',
+ 'איזו מילה עם צירוף אחד?':'n1','איזו מילה עם שני צירופים?':'n2','איזו מילה עם שלושה צירופים?':'n3','איזו מילה עם ארבעה צירופים?':'n4','איזו מילה עם חמישה צירופים?':'n5'};
+const VOICE={};
+for(const [t,k] of Object.entries(PH))VOICE[t]='ph_'+k+'.mp3';
+W.forEach((w,i)=>{const id='w'+String(i).padStart(3,'0');w.id=id;if(!VOICE[w.say])VOICE[w.say]=id+'.mp3';
+  w.C.forEach((u,j)=>{if(!u.fin&&!VOICE[u.say])VOICE[u.say]=id+'_'+j+'.mp3'})});
+const BUF={};let curSrc=null;
+async function loadBuf(f){if(BUF[f])return BUF[f];const c=ac();let ab;
+  if(window.AUD&&AUD[f]){const bin=atob(AUD[f]);ab=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)ab[i]=bin.charCodeAt(i);ab=ab.buffer}
+  else{const r=await fetch('audio/'+f);if(!r.ok)throw new Error('no file');ab=await r.arrayBuffer()}
+  return BUF[f]=await new Promise((ok,no)=>c.decodeAudioData(ab,ok,no))}
+function playVoice(f){return new Promise(async(res,rej)=>{try{const c=ac(),b=await loadBuf(f);const src=c.createBufferSource(),g=c.createGain();g.gain.value=1.4;
+  src.buffer=b;src.connect(g).connect(c.destination);if(curSrc)try{curSrc.stop()}catch(e){}curSrc=src;src.onended=()=>res();src.start()}catch(e){rej(e)}})}
+function speak(text,rate=.85){
+  const vf=VOICE[text];if(vf)return playVoice(vf).catch(()=>ttsSpeak(text,rate));return ttsSpeak(text,rate)}
+function ttsSpeak(text,rate=.85){return new Promise(res=>{
   if(!('speechSynthesis' in window)){setTimeout(res,600);return}
   try{speechSynthesis.resume()}catch(e){}
   const u=new SpeechSynthesisUtterance(text);u.lang=heVoice?heVoice.lang:'he-IL';if(heVoice)u.voice=heVoice;u.rate=Math.min(1,rate+.1);u.pitch=1;u.volume=1;
@@ -453,7 +472,7 @@ function testSound(){
   setTimeout(()=>{if(!started)info.innerHTML=(heVoice?'⚠️ לא נשמע קול. ':'⚠️ לא נמצא קול עברי במכשיר ('+v.length+' קולות אחרים). ')+
    '<br>• הגבירו את העוצמה ובדקו שהמכשיר לא על מצב שקט.<br>• <b>אייפד:</b> הגדרות ← נגישות ← תוכן מוקרא ← קולות ← עברית ← הורידו קול (כרמית).<br>• <b>אנדרואיד:</b> הגדרות ← נגישות ← המרת טקסט לדיבור ← מנוע Google ← התקינו נתוני קול בעברית.<br>• פתחו בדפדפן Chrome או Safari, לא מתוך אפליקציה אחרת.'},2500);
 }
-function hush(){speakToken++;try{speechSynthesis.cancel()}catch(e){}}
+function hush(){speakToken++;try{speechSynthesis.cancel()}catch(e){}if(curSrc)try{curSrc.stop()}catch(e){}}
 async function sayUnit(u,rate=.7){if(u.fin){sfx.tick();await sleep(750)}else await speak(u.say,rate)}
 
 /* ui */
@@ -556,7 +575,7 @@ function showCert(ai){
     <div style="margin:8px 0">${owlHTML(80)}</div><div class="sm">חתימה: ינשופי 🦉 · ${d}</div></div>
     <div style="font-size:15px;opacity:.7;margin-bottom:10px">📸 אפשר לצלם את המסך ולשלוח לסבתא!</div>
     <div class="mbtns"><button class="btn" style="background:#ff6b6b;color:#fff" onclick="showVoucher(${ai})">🎁 הפרס</button><button class="btn go" onclick="closeModal()">סגירה</button></div>`;
-  $('modal').classList.add('on');confetti(120);speak('תעודת אלופה! כל הכבוד '+st.name,.9)}
+  $('modal').classList.add('on');confetti(120);speak('כל הכבוד!',.9)}
 function showVoucher(ai){
   const prize=(st.prize||'הפתעה מאמא').replace(/</g,'');
   $('modalCard').innerHTML=`<div class="voucher"><div style="font-size:64px">🎁</div><h2 style="margin:4px 0">שובר פרס!</h2>
@@ -680,7 +699,7 @@ function clapNew(){
   $('cChunks').innerHTML='';$('cFb').textContent='';$('cFb').className='feedback';$('cWord').textContent=cw.plain;
   $('cNext').style.display='none';$('cCheck').style.display='';$('cWord').classList.remove('gone');
   drawHand();updCount();
-  setTimeout(()=>speak('כַּמָּה '+uSay()+' בַּמִּלָּה').then(()=>speak(cw.say,.75)),350);
+  setTimeout(()=>speak('כַּמָּה צֵרוּפִים בַּמִּלָּה').then(()=>speak(cw.say,.75)),350);
 }
 async function sayChunks(w,list,box,addStickers,quiet){
   if(box.id==='cChunks')$('cWord').classList.add('gone');
@@ -734,7 +753,7 @@ async function blendChoose(i,b){
     $('bFb').className='feedback ok';$('bFb').textContent=`${bw.plain}! 🎉`;
     await speak(rnd(PRAISE),.9);await sayChunks(bw,units(bw),$('bChunks'),false,true);$('bNext').style.display='';
   }else{b.classList.add('bad');sfx.hmm();$('bFb').className='feedback hmm';$('bFb').textContent='נקשיב שוב 👂';
-    await speak('זֶה '+o.say+'. נַקְשִׁיב שׁוּב');await blendRead()}
+    await speak('זֶה');await speak(o.say);await speak('נַקְשִׁיב שׁוּב');await blendRead()}
 }
 $('bHear').onclick=blendRead;$('bNext').onclick=blendNew;
 
