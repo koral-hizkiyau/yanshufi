@@ -567,22 +567,7 @@ async function sayUnit(u,rate=.7){
   if(PARTS_OK.has(u.wid)){try{await playVoice(u.wid+'_'+u.j+'.mp3')}catch(e){await sleep(500)}}else await sleep(650)}
 
 /* ui */
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));hush();queueFit()}
-/* ===== fit each screen into one page (no scrolling) ===== */
-let fitRaf=0,fitting=false;
-function fitScreen(){const sc=document.querySelector('.screen.on');if(!sc)return;fitting=true;
-  sc.style.transform='';sc.style.marginBottom='';sc.style.transformOrigin='';
-  const sl=$('shopList');if(sl){sl.style.maxHeight='';sl.style.overflowY=''}
-  const top=sc.getBoundingClientRect().top+scrollY,pad=parseFloat(getComputedStyle(document.querySelector('.wrap')).paddingBottom)||12;
-  const avail=innerHeight-top-pad;
-  if(sc.id==='shop'&&sl){const t=sl.getBoundingClientRect().top+scrollY;const mh=innerHeight-t-pad;if(sl.scrollHeight>mh&&mh>160){sl.style.maxHeight=mh+'px';sl.style.overflowY='auto'}
-  }else{const H=sc.scrollHeight;if(H>avail+2){const z=Math.max(.55,avail/H);sc.style.transformOrigin='top center';sc.style.transform='scale('+z.toFixed(3)+')';sc.style.marginBottom=(-H*(1-z))+'px'}}
-  if(scrollY)scrollTo(0,0);
-  requestAnimationFrame(()=>{fitting=false})}
-function queueFit(){if(fitting)return;cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fitScreen)}
-addEventListener('resize',queueFit);addEventListener('orientationchange',()=>setTimeout(queueFit,200));
-new MutationObserver(ms=>{if(fitting)return;for(const m of ms){if(m.type==='attributes'&&m.target.classList&&m.target.classList.contains('screen')&&m.attributeName==='style')continue;queueFit();return}})
-  .observe(document.querySelector('.wrap'),{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));hush()}
 
 
 /* ===== ALBUMS / OWL / CERT / DECOR ===== */
