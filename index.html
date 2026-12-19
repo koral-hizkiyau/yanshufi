@@ -60,7 +60,7 @@ h1{font-size:30px;margin:6px 0 2px;text-align:center}
 .padG.next .padRing{opacity:1;stroke:#ffd23f;animation:ringP 1s ease-in-out infinite}
 .padG.back .padRing{opacity:.85;stroke:#fff;stroke-dasharray:8 7}
 @keyframes ringP{50%{stroke-width:9;opacity:.6}}
-.tutHand{position:fixed;font-size:64px;z-index:45;pointer-events:none;transition:left .7s ease,top .7s ease;transform:translate(-30%,-10%);filter:drop-shadow(0 4px 4px #0004)}
+.tutHand{position:fixed;font-size:64px;z-index:58;pointer-events:none;transition:left .7s ease,top .7s ease;transform:translate(-30%,-10%);filter:drop-shadow(0 4px 4px #0004)}
 .tutHand.tap{animation:tap .35s}
 @keyframes tap{50%{transform:translate(-30%,-10%) scale(.8)}}
 .tutBox{background:#fff;border-radius:22px;padding:12px 18px;font-size:22px;font-weight:800;text-align:center;box-shadow:0 5px 0 #0002;max-width:640px;min-height:34px;border:4px solid #7bd389}
@@ -90,7 +90,9 @@ h1{font-size:30px;margin:6px 0 2px;text-align:center}
 .btn{border-radius:22px;padding:14px 22px;font-size:21px;font-weight:800;background:#fff;box-shadow:0 5px 0 #0002;display:inline-flex;gap:8px;align-items:center;transition:transform .1s;min-height:60px}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0002}
 .btn.go{background:var(--mint);color:#fff}
-.btn.next{background:var(--grape);color:#fff;animation:pulse 1.2s infinite}
+.tutSkip{position:fixed;inset:0;z-index:57;background:transparent;cursor:pointer}
+.tutSkip span{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#2d2a4acc;color:#fff;border-radius:16px;padding:6px 14px;font-size:16px;font-weight:700;white-space:nowrap}
+.btn.next{background:var(--grape);color:#fff;animation:pulse 1.2s infinite;font-size:30px;padding:18px 46px;min-height:80px;min-width:200px;justify-content:center;border:4px solid #fff;box-shadow:0 7px 0 #0003,0 0 0 4px var(--grape)}
 @keyframes pulse{50%{transform:scale(1.07)}}
 
 .bigCheck{margin-top:10px;background:linear-gradient(135deg,#3ddc97,#16a085);color:#fff;border-radius:999px;
@@ -129,7 +131,7 @@ h1{font-size:30px;margin:6px 0 2px;text-align:center}
 .feedback{font-size:24px;font-weight:800;min-height:34px;margin-top:8px;text-align:center}
 .feedback.ok{color:#16a085}.feedback.hmm{color:#e67e22}
 
-.modal{position:fixed;inset:0;background:#2d2a4a99;display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal{position:fixed;inset:0;background:#2d2a4a99;display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
 .modal.on{display:flex}
 .modalCard{background:#fff;border-radius:30px;padding:24px;text-align:center;max-width:520px;width:100%;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 .modalCard h2{margin:6px 0 10px;font-size:28px}
@@ -151,6 +153,45 @@ h1{font-size:30px;margin:6px 0 2px;text-align:center}
 .acc.side{font-size:.38em;top:.45em;right:-.25em}
 .acc.side2{font-size:.34em;top:.5em;left:-.3em}
 .owlTitle{font-size:16px;font-weight:800;background:#fff;border-radius:14px;padding:3px 12px;margin-top:2px;box-shadow:0 3px 0 #0001}
+.mode .dm{--f:22px;position:relative;width:110px;height:72px;overflow:hidden;display:block;font-size:var(--f);background:#ffffff40}
+.dm b{position:absolute;font-weight:800;line-height:1;transform:translate(-50%,-50%)}
+.dmFrog{background:linear-gradient(#ffffff40 0 45%,#4cc9f0 45%)!important}
+.dmFrog .pd{position:absolute;top:70%;width:24%;height:16%;border-radius:50%;background:#43aa8b;transform:translate(-50%,-50%);box-shadow:0 2px 0 #2a7a62}
+.dmFrog .fr{top:52%;animation:dmHop 3s ease-in-out infinite}
+@keyframes dmHop{0%,10%{left:22%;top:52%}20%{left:36%;top:18%}30%,43%{left:50%;top:52%}53%{left:64%;top:18%}63%,85%{left:78%;top:52%}100%{left:22%;top:52%}}
+.dmClap .pic{left:25%;top:55%;font-size:calc(var(--f)*1.2)}
+.dmClap .hd{left:66%;top:58%;font-size:calc(var(--f)*1.7)}
+.dmClap .sk{font-size:calc(var(--f)*.6);opacity:0;animation:dmPop 3s infinite}
+.dmClap .s1{left:57%;top:22%}.dmClap .s2{left:70%;top:18%;animation-delay:.8s}
+@keyframes dmPop{0%,15%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%,85%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0}}
+.dmBlend .ch{background:#fff;color:#2a9d8f;border-radius:8px;padding:3px 6px;font-size:calc(var(--f)*.75);top:35%}
+.dmBlend .c1{animation:dmL 3s infinite}.dmBlend .c2{animation:dmR 3s infinite}
+@keyframes dmL{0%{left:18%}40%,100%{left:58%}}
+@keyframes dmR{0%{left:82%}40%,100%{left:39%}}
+.dmBlend .res{left:50%;top:76%;opacity:0;animation:dmRes 3s infinite;font-size:calc(var(--f)*1.1)}
+@keyframes dmRes{0%,45%{opacity:0;transform:translate(-50%,-50%) scale(.3)}60%,92%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0}}
+.dmNum .nb{left:50%;top:26%;background:#fff;color:#7b2cbf;border-radius:50%;width:calc(var(--f)*1.2);height:calc(var(--f)*1.2);display:grid;place-items:center;font-size:calc(var(--f)*.9)}
+.dmNum .o{top:72%;font-size:calc(var(--f)*.95);opacity:.55}.dmNum .o1{left:20%}.dmNum .o2{left:50%;animation:dmGlow 3s infinite}.dmNum .o3{left:80%}
+@keyframes dmGlow{0%,35%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%,90%{opacity:1;transform:translate(-50%,-50%) scale(1.35);filter:drop-shadow(0 0 5px #fff)}}
+.dmSnd .ea{left:20%;top:50%;font-size:calc(var(--f)*1.2)}
+.dmSnd .bu{left:46%;top:28%;background:#fff;color:#4361ee;border-radius:10px;padding:2px 6px;font-size:calc(var(--f)*.7);animation:dmPop 3s infinite}
+.dmSnd .p1{left:62%;top:70%;font-size:calc(var(--f)*.95)}.dmSnd .p2{left:85%;top:70%;font-size:calc(var(--f)*.95);animation:dmGlow 3s infinite;animation-delay:.6s}
+.bigCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:14px}
+.pCard{border-radius:26px;padding:10px;color:#fff;font-weight:800;box-shadow:0 7px 0 #0002;display:flex;flex-direction:column;gap:8px;align-items:stretch;transition:transform .1s;font-family:inherit}
+.pCard:active{transform:translateY(4px)}
+.pDecor{background:linear-gradient(135deg,#f72585,#ff9e00)}.pShop{background:linear-gradient(135deg,#7209b7,#4cc9f0)}
+.pPrev{position:relative;height:120px;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:inset 0 0 0 1px #0001}
+#miniOwl{background:radial-gradient(circle at 50% 60%,#fff8,#fff2 70%);display:flex;align-items:center;justify-content:center}
+#miniOwl svg{height:92%;width:auto}
+.pPrev .ms{position:absolute;transform:translate(-50%,-50%);line-height:1;pointer-events:none}
+.pPrev .fl{position:absolute;font-size:30px;animation:flt 2.4s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-8px) rotate(8deg)}}
+.pPrev .dragHand{position:absolute;font-size:34px;animation:dragH 2.8s ease-in-out infinite;z-index:3}
+.pPrev .dragSt{position:absolute;font-size:30px;animation:dragS 2.8s ease-in-out infinite;transform:translate(-50%,-50%)}
+@keyframes dragH{0%,15%{left:12%;top:78%}55%,80%{left:62%;top:44%}100%{left:12%;top:78%}}
+@keyframes dragS{0%,15%{left:10%;top:70%;opacity:1}55%,80%{left:60%;top:36%;opacity:1}90%{opacity:0}100%{left:10%;top:70%;opacity:0}}
+.pTxt{font-size:22px;text-align:center;line-height:1.2}.pTxt small{display:block;font-size:15px;font-weight:600;opacity:.95;margin-top:2px}
+@media (min-width:700px){.pPrev{height:190px}.pTxt{font-size:30px}.pTxt small{font-size:19px}.pCard{padding:14px;border-radius:32px}.bigCards{gap:20px}.pPrev .fl{font-size:44px}.pPrev .dragHand{font-size:48px}.pPrev .dragSt{font-size:44px}}
 .decorCard{margin-top:14px;width:100%;border-radius:24px;padding:14px;font-size:22px;font-weight:800;color:#fff;background:linear-gradient(135deg,#f72585,#ff9e00);box-shadow:0 6px 0 #0002;display:flex;gap:12px;align-items:center;justify-content:center}
 /* album */
 .albumNav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -206,7 +247,7 @@ h1{font-size:30px;margin:6px 0 2px;text-align:center}
 @media (min-width:700px){.scene .st{font-size:72px}.tray .ti{width:90px;height:90px;font-size:60px}.chip{font-size:22px;padding:12px 18px}.owlTitle{font-size:20px}.decorCard{font-size:28px;padding:20px}}
 @media (min-width:900px) and (orientation:landscape){.scene{min-height:58vh}}
 
-canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
 
 /* ===== TABLET ===== */
 @media (min-width:700px){
@@ -217,10 +258,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
   .modeTag{font-size:20px}
   .owl{font-size:120px}
   h1{font-size:42px}.sub{font-size:23px}
-  .modes{grid-template-columns:repeat(2,1fr);gap:20px}
-  .mode.m5{grid-column:1/-1;flex-direction:row;justify-content:center;gap:24px}
+  .modes{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+  .modes .mode{flex:0 0 calc((100% - 40px)/3)}
   .mode{flex-direction:column;text-align:center;padding:26px 16px;font-size:28px;border-radius:34px}
   .mode .ic{width:100px;height:100px;font-size:62px;border-radius:28px}
+  .mode .dm{width:100%;height:120px;--f:36px;border-radius:22px}
   .mode small{font-size:18px}
   .seg button{font-size:21px;padding:14px 20px}
   .setLabel{font-size:18px}
@@ -236,6 +278,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
   .chunk{font-size:46px;padding:10px 22px;border-radius:22px}
   .dot{width:72px;height:72px}
   .btn{font-size:26px;padding:18px 28px;min-height:76px;border-radius:26px}
+  .btn.next{font-size:38px;padding:22px 60px;min-height:100px;min-width:260px;border-radius:32px}
   .count,.feedback{font-size:30px;min-height:42px}
   .opt{font-size:110px;border-radius:34px}
   .opt span{font-size:30px}
@@ -243,9 +286,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 }
 /* tablet landscape: two columns */
 @media (min-width:900px) and (orientation:landscape){
-  .modes{grid-template-columns:repeat(5,1fr);gap:14px}
+  .modes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .modes .mode{flex:none}
   .mode{font-size:22px;padding:20px 10px}
   .mode .ic{width:84px;height:84px;font-size:52px}
+  .mode .dm{width:100%;height:96px;--f:28px;border-radius:18px}
   .mode small{font-size:15px}
   .game{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;align-content:center}
   .handBox{width:min(40vw,62vh,470px)}
@@ -275,13 +320,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
         <div class="seg" id="lvlSeg"><button data-l="0">🐣 קל</button><button data-l="1">🐥 בינוני</button><button data-l="2">🦅 מאתגר</button></div></div>
     </div>
     <div class="modes">
-      <button class="mode m5" data-go="frog"><div class="ic">🐸</div><div>הצפרדע הקופצת<small>קפיצה על כל צירוף!</small></div></button>
-      <button class="mode m1" data-go="clap"><div class="ic">✋</div><div>כמה חלקים?<small>מדבקה על אצבע לכל חלק</small></div></button>
-      <button class="mode m2" data-go="blend"><div class="ic">🧩</div><div>מחברים חלקים<small>שומעים חלקים, מוצאים תמונה</small></div></button>
-      <button class="mode m4" data-go="num"><div class="ic">🔢</div><div>מצאי את המספר<small>איזו מילה עם 3 צירופים?</small></div></button>
-      <button class="mode m3" data-go="sound"><div class="ic">👂</div><div>הצירוף הראשון<small>מי מתחיל אותו דבר?</small></div></button>
+      <button class="mode m5" data-go="frog"><div class="ic dm dmFrog"><i class="pd" style="left:22%"></i><i class="pd" style="left:50%"></i><i class="pd" style="left:78%"></i><b class="fr">🐸</b></div><div>הצפרדע הקופצת<small>קפיצה על כל צירוף!</small></div></button>
+      <button class="mode m1" data-go="clap"><div class="ic dm dmClap"><b class="pic">🍕</b><b class="hd">✋</b><b class="sk s1">⭐</b><b class="sk s2">⭐</b></div><div>כמה חלקים?<small>מדבקה על אצבע לכל חלק</small></div></button>
+      <button class="mode m2" data-go="blend"><div class="ic dm dmBlend"><b class="ch c1">מי</b><b class="ch c2">טה</b><b class="res">🛏️</b></div><div>מחברים חלקים<small>שומעים חלקים, מוצאים תמונה</small></div></button>
+      <button class="mode m4" data-go="num"><div class="ic dm dmNum"><b class="nb">3</b><b class="o o1">🐟</b><b class="o o2">🐱</b><b class="o o3">🍕</b></div><div>מצאי את המספר<small>איזו מילה עם 3 צירופים?</small></div></button>
+      <button class="mode m3" data-go="sound"><div class="ic dm dmSnd"><b class="ea">👂</b><b class="bu">דו</b><b class="p1">🐻</b><b class="p2">🧸</b></div><div>הצירוף הראשון<small>מי מתחיל אותו דבר?</small></div></button>
     </div>
-    <div class="row" style="width:100%;margin-top:14px;gap:12px"><button class="decorCard" data-go="decor" style="margin:0;flex:1">🎨 לוח הקישוט</button><button class="decorCard" data-go="shop" style="margin:0;flex:1;background:linear-gradient(135deg,#7209b7,#4cc9f0)">👗 הארון של ינשופי</button></div>
+    <div class="bigCards"><button class="pCard pDecor" data-go="decor"><div class="pPrev" id="miniScene"></div><div class="pTxt">🎨 לוח המדבקות<small>מדביקים כאן את המדבקות!</small></div></button><button class="pCard pShop" data-go="shop"><div class="pPrev" id="miniOwl"></div><div class="pTxt">👗 הארון של ינשופי<small>מלבישים את ינשופי בבגדים</small></div></button></div>
     
     
     <div class="voiceWarn" id="voiceWarn">🔇 לא נמצא במכשיר קול בעברית, אז ייתכן שהמילים לא יושמעו. אפשר שמבוגר יקרא בקול את המילה שמתחת לתמונה, או להוסיף קול עברי בהגדרות ההקראה של הטאבלט.</div>
@@ -522,7 +567,23 @@ async function sayUnit(u,rate=.7){
   if(PARTS_OK.has(u.wid)){try{await playVoice(u.wid+'_'+u.j+'.mp3')}catch(e){await sleep(500)}}else await sleep(650)}
 
 /* ui */
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));hush()}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));hush();queueFit()}
+/* ===== fit each screen into one page (no scrolling) ===== */
+let fitRaf=0,fitting=false;
+function fitScreen(){const sc=document.querySelector('.screen.on');if(!sc)return;fitting=true;
+  sc.style.transform='';sc.style.marginBottom='';sc.style.transformOrigin='';
+  const sl=$('shopList');if(sl){sl.style.maxHeight='';sl.style.overflowY=''}
+  const top=sc.getBoundingClientRect().top+scrollY,pad=parseFloat(getComputedStyle(document.querySelector('.wrap')).paddingBottom)||12;
+  const avail=innerHeight-top-pad;
+  if(sc.id==='shop'&&sl){const t=sl.getBoundingClientRect().top+scrollY;const mh=innerHeight-t-pad;if(sl.scrollHeight>mh&&mh>160){sl.style.maxHeight=mh+'px';sl.style.overflowY='auto'}
+  }else{const H=sc.scrollHeight;if(H>avail+2){const z=Math.max(.55,avail/H);sc.style.transformOrigin='top center';sc.style.transform='scale('+z.toFixed(3)+')';sc.style.marginBottom=(-H*(1-z))+'px'}}
+  if(scrollY)scrollTo(0,0);
+  requestAnimationFrame(()=>{fitting=false})}
+function queueFit(){if(fitting)return;cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fitScreen)}
+addEventListener('resize',queueFit);addEventListener('orientationchange',()=>setTimeout(queueFit,200));
+new MutationObserver(ms=>{if(fitting)return;for(const m of ms){if(m.type==='attributes'&&m.target.classList&&m.target.classList.contains('screen')&&m.attributeName==='style')continue;queueFit();return}})
+  .observe(document.querySelector('.wrap'),{subtree:true,childList:true,attributes:true,attributeFilter:['style','class'],characterData:true});
+
 
 /* ===== ALBUMS / OWL / CERT / DECOR ===== */
 const ALBUMS=[
@@ -570,10 +631,23 @@ function owlSVG(w,anim){const wear=st.wear||{};
   <ellipse cx="82" cy="212" rx="13" ry="7" fill="#ffb703"/><ellipse cx="118" cy="212" rx="13" ry="7" fill="#ffb703"/>
   ${acc}</svg>`}
 function owlHTML(size){return owlSVG(size)}
+
+function paintMini(){const m=$('miniScene');if(!m)return;
+  const sc=SCENES.find(c=>c.id===st.scene)||SCENES[0];m.className='pPrev sc-'+sc.id;
+  const big=innerWidth>=700?.55:.38;
+  let h=sc.deco.map(([e,x,y,f])=>`<span class="ms" style="left:${x}%;top:${y+6}%;font-size:${f*big}px">${e}</span>`).join('');
+  const b=(st.boards&&st.boards[sc.id])||[];
+  h+=b.slice(-14).map(t=>`<span class="ms" style="left:${t.x}%;top:${t.y}%;font-size:${(innerWidth>=700?40:28)*(SIZES[t.s||0])}px">${t.e}</span>`).join('');
+  h+='<span class="dragSt">🦄</span><span class="dragHand">👆</span>';
+  m.innerHTML=h;
+  const o=$('miniOwl');if(!o)return;
+  const worn=Object.values(st.wear||{}).filter(Boolean).length;
+  o.innerHTML=owlSVG(innerWidth>=700?170:110)+(worn?'':'<span class="fl" style="left:8%;top:10%">🎩</span><span class="fl" style="right:8%;top:14%;animation-delay:.6s">👑</span><span class="fl" style="left:12%;bottom:8%;animation-delay:1.2s">🕶️</span><span class="fl" style="right:10%;bottom:10%;animation-delay:1.8s">🎀</span>');
+}
 function paintOwl(){const w=$('owlWrap');if(!w)return;
   w.innerHTML=owlSVG(innerWidth>=700?170:120);
   const n=Object.values(st.wear).filter(Boolean).length;$('owlTitle').textContent=n?'ינשופי המגונדר ✨':'👗 הלבישו אותי!';
-  $('starN').textContent=bal();if($('shopBal'))$('shopBal').textContent=bal()}
+  $('starN').textContent=bal();if($('shopBal'))$('shopBal').textContent=bal();try{paintMini()}catch(e){}}
 function addStar(){st.stars++;$('starN').textContent=bal();const el=$('stars');el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
   if(st.stars%5===0){const i=st.stickers.length;const s=albumOf(i).s[i%PER];st.stickers.push(s);save();setTimeout(()=>newSticker(s),1600)}save()}
 function newSticker(s){
@@ -854,14 +928,14 @@ function frogSVG(){return `<g id="frogBody">
   <ellipse cx="0" cy="0" rx="32" ry="24" fill="#5cc85f"/><ellipse cx="0" cy="8" rx="20" ry="13" fill="#c8f2b5"/>
   <circle cx="-15" cy="-20" r="12" fill="#5cc85f"/><circle cx="15" cy="-20" r="12" fill="#5cc85f"/>
   <circle cx="-15" cy="-21" r="8" fill="#fff"/><circle cx="15" cy="-21" r="8" fill="#fff"/>
-  <circle cx="-17" cy="-20" r="4.5" fill="#2d2a4a"/><circle cx="13" cy="-20" r="4.5" fill="#2d2a4a"/>
-  <path d="M-12 -2 q12 10 24 0" stroke="#2d6a35" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g id="pupils"><circle cx="-15" cy="-21" r="4.5" fill="#2d2a4a"/><circle cx="15" cy="-21" r="4.5" fill="#2d2a4a"/></g>
+  <path id="fMouth" d="M-12 -2 q12 10 24 0" stroke="#2d6a35" stroke-width="3" fill="none" stroke-linecap="round"/>
   <circle cx="-22" cy="-4" r="3.5" fill="#ff9fb3" opacity=".7"/><circle cx="22" cy="-4" r="3.5" fill="#ff9fb3" opacity=".7"/>
   <line id="tongue" x1="0" y1="2" x2="0" y2="2" stroke="#ff5d8f" stroke-width="5" stroke-linecap="round"/></g>`}
 function drawPond(){
   const pads=PADS.map(([x,y],i)=>`<g class="padG" id="pad${i}" data-i="${i}"><ellipse cx="${x}" cy="${y-3}" rx="52" ry="23" class="padRing"/><ellipse cx="${x}" cy="${y}" rx="44" ry="17" fill="#3f9e4a"/><ellipse cx="${x}" cy="${y-3}" rx="44" ry="17" fill="#6cc46f"/>
     <path d="M${x} ${y-3} L${x+40} ${y-10} L${x+42} ${y-1} Z" fill="#4aa857"/><ellipse cx="${x}" cy="${y-6}" rx="56" ry="34" fill="transparent"/><text id="padT${i}" x="${x}" y="${y+46}" text-anchor="middle" font-size="30" font-weight="800" fill="#2d2a4a"></text></g>`).join('');
-  $('pond').innerHTML=`<svg viewBox="0 30 700 200">
+  $('pond').innerHTML=`<svg viewBox="0 30 700 200" style="overflow:visible">
    <defs><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8f7"/><stop offset="1" stop-color="#4cb0e0"/></linearGradient></defs>
    <rect x="0" y="95" width="700" height="140" rx="30" fill="url(#wat)"/>
    <path d="M40 125 q20 -8 40 0 M600 205 q20 -8 40 0 M300 210 q18 -7 36 0" stroke="#ffffff88" stroke-width="3" fill="none"/>
@@ -903,9 +977,29 @@ function frogNew(){
   setTimeout(()=>speak(fw.say,.75),350);
 }
 function padLabels(list,upto){PADS.forEach((_,i)=>{const t=$('padT'+i);if(t)t.textContent=(i<upto&&list[i])?list[i].txt:''})}
-async function flyCatch(){const fly=$('fly');const last=PADS[Math.max(0,fIdx)];if(!fly)return;fly.setAttribute('x',last[0]-50);fly.setAttribute('y',last[1]-70);fly.setAttribute('opacity','1');
-  await sleep(500);const tg=$('tongue');tg.setAttribute('x2',-50);tg.setAttribute('y2',-60);tone(900,.06,'square',.08);await sleep(160);
-  fly.setAttribute('opacity','0');tg.setAttribute('x2',0);tg.setAttribute('y2',2);await animHop([fPos[0],fPos[1]],380,60)}
+function tween(ms,f){const tk=fTok;return new Promise(r=>{const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/ms);f(k);if(k>=1||tk!==fTok)return r();requestAnimationFrame(st)})(t0)})}
+async function flyCatch(){const fly=$('fly'),tg=$('tongue'),body=$('frogBody'),pu=$('pupils');if(!fly||!tg)return;const tk=fTok,gone=()=>tk!==fTok;
+  const fx=fPos[0],fy=fPos[1];let p=[fx-170,fy-70];
+  const look=(dx,dy)=>{if(!pu)return;const d=Math.hypot(dx,dy)||1;pu.setAttribute('transform',`translate(${(dx/d*3.5).toFixed(1)} ${(dy/d*3).toFixed(1)})`)};
+  fly.setAttribute('font-size','42');fly.setAttribute('opacity','1');
+  const buzz=setInterval(()=>tone(200+Math.random()*80,.06,'sawtooth',.03),80);
+  await tween(800,k=>{const x=fx-150+90*k+22*Math.sin(k*12),y=fy-72+14*Math.sin(k*9)-8*Math.cos(k*6);p=[x,y];fly.setAttribute('x',x.toFixed(1));fly.setAttribute('y',y.toFixed(1));fly.setAttribute('transform',`rotate(${(12*Math.sin(k*40)).toFixed(1)} ${x.toFixed(1)} ${(y-14).toFixed(1)})`);look(x-fx,y-14-fy)});
+  clearInterval(buzz);if(gone())return;
+  const tx=p[0]-fx,ty=p[1]-14-fy;$('fMouth')?.setAttribute('d','M-10 -4 q10 14 20 0 z');
+  tg.setAttribute('stroke-width','8');tone(500,.05,'square',.07);tone(900,.06,'square',.07,.04);
+  await tween(120,k=>{tg.setAttribute('x2',(tx*k).toFixed(1));tg.setAttribute('y2',(2+(ty-2)*k).toFixed(1))});if(gone())return;
+  fly.setAttribute('transform','');tone(1300,.05,'triangle',.08);tone(700,.08,'triangle',.08,.06);
+  await tween(200,k=>{const q=1-k,lx=tx*q,ly=2+(ty-2)*q;tg.setAttribute('x2',lx.toFixed(1));tg.setAttribute('y2',ly.toFixed(1));fly.setAttribute('x',(fx+lx).toFixed(1));fly.setAttribute('y',(fy+ly+14).toFixed(1));fly.setAttribute('font-size',(42-26*k).toFixed(1))});
+  fly.setAttribute('opacity','0');tg.setAttribute('stroke-width','5');tg.setAttribute('x2',0);tg.setAttribute('y2',2);$('fMouth')?.setAttribute('d','M-12 -2 q12 10 24 0');look(0,0);if(gone())return;
+  // gulp + chew
+  for(let i=0;i<2;i++){tone(260-i*50,.09,'sine',.12);await tween(130,k=>{const a=Math.sin(k*Math.PI);body?.setAttribute('transform',`scale(${(1+.22*a).toFixed(3)} ${(1-.12*a).toFixed(3)})`)});if(gone())return}
+  body?.removeAttribute('transform');
+  const svg=$('pond').querySelector('svg'),ns='http://www.w3.org/2000/svg',bub=document.createElementNS(ns,'g');
+  bub.innerHTML=`<rect x="${fx-62}" y="${fy-108}" width="124" height="46" rx="20" fill="#fff" stroke="#2d2a4a" stroke-width="3"/><path d="M${fx-8} ${fy-63} l8 14 l8 -14z" fill="#fff" stroke="#2d2a4a" stroke-width="3"/><rect x="${fx-10}" y="${fy-66}" width="20" height="5" fill="#fff"/><text x="${fx}" y="${fy-76}" text-anchor="middle" font-size="26" font-weight="800" fill="#2d2a4a">יאמי! 😋</text>`;
+  svg.appendChild(bub);tone(520,.08,'triangle',.1);tone(660,.08,'triangle',.1,.09);tone(880,.14,'triangle',.1,.18);
+  await tween(180,k=>bub.setAttribute('transform',`translate(${fx} ${fy-60}) scale(${(.3+.7*k).toFixed(2)}) translate(${-fx} ${-(fy-60)})`));
+  await sleep(650);bub.remove();if(gone())return;
+  await animHop([fPos[0],fPos[1]],380,60)}
 async function frogCheck(){
   if(fBusy||fTut)return;const list=units(fw);
   if(fIdx<0){wiggleFrog();$('fHint').textContent='👆 קודם קופצים!';fv('f_first_jump');return}
@@ -932,10 +1026,11 @@ async function frogTutorial(){
   $('fPic').textContent=w.e;$('fWord').textContent=w.plain;$('fWord').classList.remove('gone');
   $('fPrompt').style.display='none';$('fTut').style.display='';$('fCheck').style.display='';$('fNext').style.display='none';$('fStart').style.display='none';
   $('fFb').textContent='';$('fHint').textContent='';hlPads();
+  const ov=document.createElement('div');ov.className='tutSkip';ov.innerHTML='<span>👆 נוגעים במסך כדי לדלג</span>';ov.onclick=skipTut;document.body.appendChild(ov);
   const hand=document.createElement('div');hand.className='tutHand';hand.textContent='👆';document.body.appendChild(hand);
   const gone=()=>tk!==fTok;const say=(t,k)=>{$('fTut').textContent=t;return k?fv(k):Promise.resolve()};
   const handTo=async el=>{const r=el.getBoundingClientRect();hand.style.left=(r.left+r.width/2)+'px';hand.style.top=(r.top+r.height/2)+'px';await sleep(750);hand.classList.remove('tap');void hand.offsetWidth;hand.classList.add('tap');await sleep(300)};
-  const end=()=>{hand.remove()};
+  const end=()=>{hand.remove();document.querySelectorAll('.tutSkip').forEach(o=>o.remove())};
   try{
     const pr=$('fPic').getBoundingClientRect();hand.style.left=pr.left+'px';hand.style.top=pr.top+'px';
     await say('1️⃣ מקשיבים למילה','f_listen');await handTo($('fPic'));await speak(w.say,.75);if(gone())return end();await sleep(400);
@@ -956,6 +1051,7 @@ async function frogTutorial(){
     fBusy=false;fTut=false;frogNew();
   }catch(e){end();fBusy=false;fTut=false}
 }
+function skipTut(){fTok++;hush();document.querySelectorAll('.tutHand,.tutSkip').forEach(h=>h.remove());st.seen=st.seen||{};st.seen.frog=true;save();fBusy=false;fTut=false;frogNew()}
 $('fCheck').onclick=frogCheck;$('fNext').onclick=frogNew;$('fHear').onclick=()=>{hush();speak(fw.say,.75)};
 $('fHelp').onclick=()=>{if(fBusy&&!fTut)return;hush();frogTutorial()};$('fStart').onclick=()=>{frogNew()};$('fPic').onclick=()=>{hush();speak(fw.say,.75)};
 
