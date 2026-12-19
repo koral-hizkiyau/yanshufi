@@ -176,6 +176,27 @@ h1{font-size:30px;margin:6px 0 2px;text-align:center}
 .dmSnd .ea{left:20%;top:50%;font-size:calc(var(--f)*1.2)}
 .dmSnd .bu{left:46%;top:28%;background:#fff;color:#4361ee;border-radius:10px;padding:2px 6px;font-size:calc(var(--f)*.7);animation:dmPop 3s infinite}
 .dmSnd .p1{left:62%;top:70%;font-size:calc(var(--f)*.95)}.dmSnd .p2{left:85%;top:70%;font-size:calc(var(--f)*.95);animation:dmGlow 3s infinite;animation-delay:.6s}
+.m6{background:linear-gradient(135deg,#ff9f1c,#e63946)}
+.dmPz{background:#ffffff40!important}.dmPz svg{position:absolute;left:50%;top:50%;height:88%;transform:translate(-50%,-50%)}
+.dmPz .mv{animation:dmSl 2.4s ease-in-out infinite}
+@keyframes dmSl{0%,20%{transform:translate(0,0)}45%,85%{transform:translate(18px,22px) rotate(8deg)}100%{transform:translate(0,0)}}
+.dmPz .tp{left:72%;top:70%;font-size:calc(var(--f)*.9);animation:dmTap 1.2s infinite}
+@keyframes dmTap{50%{transform:translate(-50%,-50%) scale(.85)}}
+.pzWrap{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4vw;margin:6px 0;width:100%}
+.pzBox{width:min(54vw,360px);aspect-ratio:1;touch-action:manipulation}
+.pzBox svg{width:100%;height:100%}
+.pzBox .sl{cursor:pointer;transition:opacity .25s}
+.pzBox .sl:active{transform:scale(.97);transform-origin:200px 200px}
+.pzBox .sl.gone{opacity:.12;pointer-events:none}
+.pzPlate{width:min(34vw,220px);aspect-ratio:1;flex-shrink:0}
+.pzPlate svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 0 #0001)}
+.pzPlate .pzP{cursor:pointer;animation:pzFade .35s}
+@keyframes pzFade{from{opacity:0}}
+.pzPlate .lbl.big{font-size:58px;stroke-width:12px}
+.pzPlate .lbl,.pzBox .lbl{font-size:40px;font-weight:800;fill:#2d2a4a;paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}
+@keyframes pzIn{from{transform:scale(.3) translateY(-60px);opacity:0}}
+@media (min-width:700px){.pzWrap{gap:36px}.pzBox{width:min(48vw,380px)}.pzPlate{width:min(28vw,230px)}}
+.pzBox.wig{animation:wig .4s}
 .bigCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:14px}
 .pCard{border-radius:26px;padding:10px;color:#fff;font-weight:800;box-shadow:0 7px 0 #0002;display:flex;flex-direction:column;gap:8px;align-items:stretch;transition:transform .1s;font-family:inherit}
 .pCard:active{transform:translateY(4px)}
@@ -286,7 +307,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
 }
 /* tablet landscape: two columns */
 @media (min-width:900px) and (orientation:landscape){
-  .modes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .modes{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
   .modes .mode{flex:none}
   .mode{font-size:22px;padding:20px 10px}
   .mode .ic{width:84px;height:84px;font-size:52px}
@@ -320,10 +341,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
         <div class="seg" id="lvlSeg"><button data-l="0">🐣 קל</button><button data-l="1">🐥 בינוני</button><button data-l="2">🦅 מאתגר</button></div></div>
     </div>
     <div class="modes">
+      <button class="mode m6" data-go="pizza"><div class="ic dm dmPz"><svg viewBox="0 0 100 100" style="overflow:visible"><g><path d="M50 50 L50.0 6.0 A44 44 0 0 1 88.1 28.0 Z" fill="#e9a54b" stroke="#b86a22" stroke-width="1"/><path d="M50 50 L50.0 12.2 A37.839999999999996 37.839999999999996 0 0 1 82.8 31.1 Z" fill="#ffd166"/></g><g class="mv"><path d="M50 50 L88.1 28.0 A44 44 0 0 1 88.1 72.0 Z" fill="#e9a54b" stroke="#b86a22" stroke-width="1"/><path d="M50 50 L82.8 31.1 A37.839999999999996 37.839999999999996 0 0 1 82.8 68.9 Z" fill="#ffd166"/></g><g><path d="M50 50 L88.1 72.0 A44 44 0 0 1 50.0 94.0 Z" fill="#e9a54b" stroke="#b86a22" stroke-width="1"/><path d="M50 50 L82.8 68.9 A37.839999999999996 37.839999999999996 0 0 1 50.0 87.8 Z" fill="#ffd166"/></g><g><path d="M50 50 L50.0 94.0 A44 44 0 0 1 11.9 72.0 Z" fill="#e9a54b" stroke="#b86a22" stroke-width="1"/><path d="M50 50 L50.0 87.8 A37.839999999999996 37.839999999999996 0 0 1 17.2 68.9 Z" fill="#ffd166"/></g><g><path d="M50 50 L11.9 72.0 A44 44 0 0 1 11.9 28.0 Z" fill="#e9a54b" stroke="#b86a22" stroke-width="1"/><path d="M50 50 L17.2 68.9 A37.839999999999996 37.839999999999996 0 0 1 17.2 31.1 Z" fill="#ffd166"/></g><g><path d="M50 50 L11.9 28.0 A44 44 0 0 1 50.0 6.0 Z" fill="#e9a54b" stroke="#b86a22" stroke-width="1"/><path d="M50 50 L17.2 31.1 A37.839999999999996 37.839999999999996 0 0 1 50.0 12.2 Z" fill="#ffd166"/></g><circle cx="36" cy="34" r="5" fill="#7cb342"/><circle cx="36" cy="34" r="2" fill="#ffd166"/><circle cx="30" cy="60" r="5" fill="#e63946"/><circle cx="52" cy="72" r="5" fill="#7cb342"/><circle cx="52" cy="72" r="2" fill="#ffd166"/><circle cx="68" cy="40" r="5" fill="#e63946"/></svg><b class="tp">👆</b></div><div>פיצה בצלחת<small>פרוסה על כל צירוף!</small></div></button>
       <button class="mode m5" data-go="frog"><div class="ic dm dmFrog"><i class="pd" style="left:22%"></i><i class="pd" style="left:50%"></i><i class="pd" style="left:78%"></i><b class="fr">🐸</b></div><div>הצפרדע הקופצת<small>קפיצה על כל צירוף!</small></div></button>
-      <button class="mode m1" data-go="clap"><div class="ic dm dmClap"><b class="pic">🍕</b><b class="hd">✋</b><b class="sk s1">⭐</b><b class="sk s2">⭐</b></div><div>כמה חלקים?<small>מדבקה על אצבע לכל חלק</small></div></button>
+      <button class="mode m1" data-go="clap"><div class="ic dm dmClap"><b class="pic">🍦</b><b class="hd">✋</b><b class="sk s1">⭐</b><b class="sk s2">⭐</b></div><div>כמה חלקים?<small>מדבקה על אצבע לכל חלק</small></div></button>
       <button class="mode m2" data-go="blend"><div class="ic dm dmBlend"><b class="ch c1">מי</b><b class="ch c2">טה</b><b class="res">🛏️</b></div><div>מחברים חלקים<small>שומעים חלקים, מוצאים תמונה</small></div></button>
-      <button class="mode m4" data-go="num"><div class="ic dm dmNum"><b class="nb">3</b><b class="o o1">🐟</b><b class="o o2">🐱</b><b class="o o3">🍕</b></div><div>מצאי את המספר<small>איזו מילה עם 3 צירופים?</small></div></button>
+      <button class="mode m4" data-go="num"><div class="ic dm dmNum"><b class="nb">3</b><b class="o o1">🐟</b><b class="o o2">🐱</b><b class="o o3">🍌</b></div><div>מצאי את המספר<small>איזו מילה עם 3 צירופים?</small></div></button>
       <button class="mode m3" data-go="sound"><div class="ic dm dmSnd"><b class="ea">👂</b><b class="bu">דו</b><b class="p1">🐻</b><b class="p2">🧸</b></div><div>הצירוף הראשון<small>מי מתחיל אותו דבר?</small></div></button>
     </div>
     <div class="bigCards"><button class="pCard pDecor" data-go="decor"><div class="pPrev" id="miniScene"></div><div class="pTxt">🎨 לוח המדבקות<small>מדביקים כאן את המדבקות!</small></div></button><button class="pCard pShop" data-go="shop"><div class="pPrev" id="miniOwl"></div><div class="pTxt">👗 הארון של ינשופי<small>מלבישים את ינשופי בבגדים</small></div></button></div>
@@ -371,6 +393,19 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     </div>
     <div class="side" id="shopList"></div>
   </div></section>
+
+  <section class="screen" id="pizza">
+    <div class="prompt" id="pzPrompt">לוקחים פרוסה אחת על כל צירוף</div>
+    <div style="display:flex;align-items:center;gap:14px"><div class="bigPic" id="pzPic"></div><div class="word" id="pzWord"></div></div>
+    <div class="pzWrap"><div class="pzBox" id="pzBox"></div><div class="pzPlate" id="pzPlate"></div></div>
+    <div class="frogHint" id="pzHint"></div>
+    <div class="feedback" id="pzFb"></div>
+    <button class="bigCheck off" id="pzCheck"><span class="ck">🍽️</span>מוכן!</button>
+    <div class="row" style="margin-top:28px">
+      <button class="btn" id="pzHear">🔊 שוב</button>
+      <button class="btn next" id="pzNext" style="display:none">⬅️ הבא</button>
+    </div>
+  </section>
 
   <section class="screen" id="frog">
     <div class="prompt" id="fPrompt">קפצי עם הצפרדע – קפיצה על כל צירוף!</div>
@@ -1040,6 +1075,67 @@ function skipTut(){fTok++;hush();document.querySelectorAll('.tutHand,.tutSkip').
 $('fCheck').onclick=frogCheck;$('fNext').onclick=frogNew;$('fHear').onclick=()=>{hush();speak(fw.say,.75)};
 $('fHelp').onclick=()=>{if(fBusy&&!fTut)return;hush();frogTutorial()};$('fStart').onclick=()=>{frogNew()};$('fPic').onclick=()=>{hush();speak(fw.say,.75)};
 
+
+/* ===== GAME 6: pizza ===== */
+let pw=null,pK=0,pBusy=false,pDone=false,pTries=0,pTok=0,pTaken=[],PZN=6;
+const TOPS={
+ tomato:(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#d62828"/><circle cx="${x}" cy="${y}" r="${r*.8}" fill="#ef5350"/>`+[0,1,2,3].map(k=>{const a=k*Math.PI/2+.4,cx=x+Math.cos(a)*r*.42,cy=y+Math.sin(a)*r*.42;return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(r*.24).toFixed(1)}" ry="${(r*.16).toFixed(1)}" fill="#ff8a80" transform="rotate(${(a*57.3).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r*.07).toFixed(1)}" fill="#ffe08a"/>`}).join('')+`<circle cx="${x}" cy="${y}" r="${r*.14}" fill="#ffcdd2"/>`,
+ oliveG:(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*.78}" fill="#689f38"/><circle cx="${x}" cy="${y}" r="${r*.78}" fill="none" stroke="#4e7a26" stroke-width="${r*.08}"/><circle cx="${x}" cy="${y}" r="${r*.32}" fill="#e2552c"/><path d="M${x-r*.5} ${y-r*.35} a${r*.6} ${r*.6} 0 0 1 ${r*.6} ${-r*.25}" stroke="#a5d66b" stroke-width="${r*.1}" fill="none" stroke-linecap="round"/>`,
+ oliveB:(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*.78}" fill="#262626"/><circle cx="${x}" cy="${y}" r="${r*.3}" fill="#f4b942"/><path d="M${x-r*.5} ${y-r*.35} a${r*.6} ${r*.6} 0 0 1 ${r*.6} ${-r*.25}" stroke="#666" stroke-width="${r*.1}" fill="none" stroke-linecap="round"/>`,
+ onion:(x,y,r,a)=>`<g transform="rotate(${(a*57.3).toFixed(0)} ${x} ${y})" fill="none" stroke-linecap="round"><path d="M${x-r} ${y} a${r} ${r} 0 1 1 ${r*1.4} ${r*.7}" stroke="#a24a8c" stroke-width="${r*.2}"/><path d="M${x-r*.55} ${y} a${r*.55} ${r*.55} 0 1 1 ${r*.8} ${r*.4}" stroke="#d6a2cf" stroke-width="${r*.16}"/></g>`,
+ mushroom:(x,y,r,a)=>`<g transform="rotate(${(a*57.3+90).toFixed(0)} ${x} ${y})"><path d="M${x-r} ${y-r*.05} q0 ${-r*.95} ${r} ${-r*.95} q${r} 0 ${r} ${r*.95} q${-r*.3} ${r*.12} ${-r*.42} ${r*.1} q${-r*.05} ${r*.55} ${r*.08} ${r*.85} h${-r*1.32} q${r*.13} ${-r*.3} ${r*.08} ${-r*.85} q${-r*.12} ${r*.02} ${-r*.42} ${-r*.1} z" fill="#eadbc6" stroke="#8d6e4f" stroke-width="${r*.12}" stroke-linejoin="round"/><path d="M${x-r*.6} ${y-r*.2} q${r*.6} ${-r*.35} ${r*1.2} 0" stroke="#c9b293" stroke-width="${r*.08}" fill="none"/></g>`,
+ corn:(x,y,r)=>[[-.5,-.35],[.1,-.5],[.55,-.1],[-.35,.35],[.25,.4]].map(([dx,dy])=>`<ellipse cx="${(x+dx*r).toFixed(1)}" cy="${(y+dy*r).toFixed(1)}" rx="${(r*.3).toFixed(1)}" ry="${(r*.26).toFixed(1)}" fill="#ffd000" stroke="#e0a800" stroke-width="${r*.07}"/><circle cx="${(x+dx*r-r*.08).toFixed(1)}" cy="${(y+dy*r-r*.07).toFixed(1)}" r="${(r*.08).toFixed(1)}" fill="#fff3a0"/>`).join(''),
+ pepper:(x,y,r,a)=>{let d='';const N=4;for(let k=0;k<=48;k++){const t=k/48*2*Math.PI,rr=r*(.85+.12*Math.cos(N*t));d+=(k?'L':'M')+(x+rr*Math.cos(t)).toFixed(1)+' '+(y+rr*Math.sin(t)).toFixed(1)}
+   return `<path d="${d}Z" fill="none" stroke="#2e7d32" stroke-width="${r*.26}" stroke-linejoin="round" transform="rotate(${(a*57.3).toFixed(0)} ${x} ${y})"/><path d="${d}Z" fill="none" stroke="#66bb6a" stroke-width="${r*.08}" transform="rotate(${(a*57.3).toFixed(0)} ${x} ${y})"/>`}
+};
+const TOPK=Object.keys(TOPS);let pTop='tomato';
+function pzAng(i,k){return -Math.PI/2+2*Math.PI*i/k}
+function slicePaths(i,n,c,R){const a0=pzAng(i,n),a1=pzAng(i+1,n);
+  const w=(r)=>`M${c} ${c} L${c+r*Math.cos(a0)} ${c+r*Math.sin(a0)} A${r} ${r} 0 0 1 ${c+r*Math.cos(a1)} ${c+r*Math.sin(a1)} Z`;
+  const am=(a0+a1)/2,tp=(r,da,rr)=>{const x=c+r*Math.cos(am+da),y=c+r*Math.sin(am+da);return TOPS[pTop](+x.toFixed(1),+y.toFixed(1),rr,am+da)};
+  const tops=tp(R*.4,0,R*.11)+tp(R*.7,-.2,R*.11)+tp(R*.7,.2,R*.11);
+  return `<path d="${w(R)}" fill="#d98b3a" stroke="#b86a22" stroke-width="2"/><path d="${w(R*.9)}" fill="url(#chs)"/>${tops}`}
+const CHS=`<defs><radialGradient id="chs"><stop offset=".6" stop-color="#ffd166"/><stop offset="1" stop-color="#f4b942"/></radialGradient></defs>`;
+function drawPizza(labels){const c=200,R=170;let h=`<svg viewBox="0 0 400 400">${CHS}<circle cx="200" cy="200" r="186" fill="#fff" stroke="#e0d4c4" stroke-width="6"/>`;
+  for(let i=0;i<PZN;i++){const taken=pTaken.includes(i);if(!taken)h+=`<g class="sl" data-i="${i}">${slicePaths(i,PZN,c,R)}</g>`}
+  h+='</svg>';$('pzBox').innerHTML=h;
+  $('pzBox').querySelectorAll('.sl').forEach(g=>g.onclick=e=>{e.stopPropagation();pzTake(+g.dataset.i)});
+  // plate: slices fanned from right to left around the plate
+  const n=pTaken.length;let ph=`<svg viewBox="0 0 400 400">${CHS}<circle cx="200" cy="200" r="194" fill="#fff" stroke="#e0d4c4" stroke-width="8"/><circle cx="200" cy="200" r="160" fill="none" stroke="#f1e9df" stroke-width="6"/>`;
+  if(!n)ph+=`<text x="200" y="222" text-anchor="middle" font-size="70" opacity=".35">🍽️</text>`;
+  pTaken.forEach((_,j)=>{const th=(-90+60*((n-1)/2-j))*Math.PI/180,a0=pzAng(0,6),am=(a0+pzAng(1,6))/2,rot=((th-am)*180/Math.PI).toFixed(1),gx=(Math.cos(th)*10).toFixed(1),gy=(Math.sin(th)*10).toFixed(1);
+    const lx=(200+Math.cos(th)*108).toFixed(1),ly=(200+Math.sin(th)*108+12).toFixed(1);
+    ph+=`<g class="pzP" data-j="${j}" transform="translate(${gx} ${gy})"><g transform="rotate(${rot} 200 200)">${slicePaths(0,6,200,172)}</g>${labels&&labels[j]?`<text class="lbl big" x="${lx}" y="${ly}" text-anchor="middle">${labels[j]}</text>`:''}</g>`});
+  $('pzPlate').innerHTML=ph+'</svg>';
+  $('pzPlate').querySelectorAll('.pzP').forEach(d=>d.onclick=()=>pzBack(+d.dataset.j))}
+function updPz(){pK=pTaken.length;$('pzCheck').classList.toggle('off',pK<1);$('pzCheck').classList.toggle('ready',pK>=1&&!pDone);
+  $('pzHint').textContent=pK<1?'👄 אומרים צירוף בקול – ולוקחים פרוסה':`${pK} ${pK===1?'פרוסה':'פרוסות'} בצלחת`}
+function pizzaNew(){pTok++;PZN=LIMITS[st.unit][st.level]<=2?4:6;pw=pick(pool());{const o=TOPK.filter(k=>k!==pTop);pTop=o[Math.floor(Math.random()*o.length)]}pTaken=[];pBusy=false;pDone=false;pTries=0;
+  $('pzPic').textContent=pw.e;$('pzWord').textContent=pw.plain;$('pzWord').classList.remove('gone');
+  $('pzFb').textContent='';$('pzFb').className='feedback';$('pzNext').style.display='none';$('pzCheck').style.display='';
+  drawPizza();updPz();setTimeout(()=>speak(pw.say,.75),350)}
+function pzTake(i){if(pBusy||pDone)return;ac();if(pTaken.includes(i))return;
+  if(pTaken.length>=5){$('pzBox').classList.remove('wig');void $('pzBox').offsetWidth;$('pzBox').classList.add('wig');sfx.hmm();return}
+  pTaken.push(i);sfx.pop();drawPizza();updPz()}
+function pzNext(){for(let i=0;i<PZN;i++)if(!pTaken.includes(i))return i;return -1}
+function pzBack(j){if(pBusy||pDone)return;pTaken.splice(j,1);sfx.hmm();drawPizza();updPz()}
+async function pzShow(list,tk){const L=list.map(u=>u.txt);pTaken=[];drawPizza();updPz();
+  for(let i=0;i<list.length;i++){if(tk!==pTok)return;pTaken.push(pzNext());sfx.pop();drawPizza(L.slice(0,i+1));updPz();await sayUnit(list[i]);await sleep(250)}}
+async function pizzaCheck(){if(pBusy||pDone)return;
+  if(pTaken.length<1){$('pzHint').textContent='👆 קודם לוקחים פרוסה';sfx.hmm();return}
+  pBusy=true;hush();const list=units(pw),tk=pTok,gone=()=>tk!==pTok;
+  if(pTaken.length===list.length){pDone=true;sfx.win();confetti();addStar();$('pzFb').className='feedback ok';$('pzFb').textContent=`נכון! ${list.length} צירופים 🎉`;$('pzCheck').style.display='none';updPz();
+    const L=list.map(u=>u.txt);
+    for(let i=0;i<list.length;i++){if(gone())return;drawPizza(L.slice(0,i+1));sfx.clap();await sayUnit(list[i]);await sleep(150)}
+    if(gone())return;await speak(rnd(PRAISE),.9);if(gone())return;await speak(pw.say,.8);if(gone())return;$('pzNext').style.display='';pBusy=false;
+  }else{pTries++;sfx.hmm();$('pzFb').className='feedback';$('pzFb').textContent=pTaken.length<list.length?'כמעט! צריך עוד פרוסות 🙂':'כמעט! לקחנו יותר מדי פרוסות 🙂';
+    await playVoice('ph_almost.mp3').catch(()=>{});if(gone())return;await sleep(500);
+    await speak(pw.say,.75);await sleep(250);await pzShow(list,tk);if(gone())return;
+    if(pTries>=2){pDone=true;$('pzCheck').style.display='none';$('pzFb').textContent=`ב${pw.plain} יש ${list.length} צירופים`;$('pzNext').style.display='';pBusy=false;updPz();return}
+    await sleep(900);if(gone())return;pTaken=[];drawPizza();$('pzFb').textContent='עכשיו את! 🙂';pBusy=false;updPz()}}
+$('pzCheck').onclick=pizzaCheck;$('pzNext').onclick=pizzaNew;
+$('pzHear').onclick=()=>{hush();speak(pw.say,.75)};$('pzPic').onclick=()=>{hush();speak(pw.say,.75)};
+
 /* ===== GAME 4: number ===== */
 const NUMW=['','צירוף אחד','שני צירופים','שלושה צירופים','ארבעה צירופים','חמישה צירופים'];
 const NUMSET=[[2,3],[2,3,4],[2,3,4,5]];
@@ -1080,10 +1176,10 @@ function paintSettings(){document.querySelectorAll('#lvlSeg button').forEach(b=>
   }
 document.querySelectorAll('#lvlSeg button').forEach(b=>b.onclick=()=>{st.level=+b.dataset.l;save();paintSettings();sfx.pop()});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ac();sfx.pop();const g=b.dataset.go;show(g);
-  if(g==='clap')clapNew();if(g==='sound')soundNew();if(g==='blend')blendNew();if(g==='num')numNew();if(g==='frog')frogNew();if(g==='decor')decorOpen();if(g==='shop')shopOpen()});
+  if(g==='clap')clapNew();if(g==='sound')soundNew();if(g==='blend')blendNew();if(g==='num')numNew();if(g==='frog')frogNew();if(g==='pizza')pizzaNew();if(g==='decor')decorOpen();if(g==='shop')shopOpen()});
 
 $('voiceSel').onchange=e=>{st.voice=e.target.value;save();loadVoices();hush();speak('שָׁלוֹם! אֲנִי יַנְשׁוּפִי')};
-$('homeBtn').onclick=()=>{fTok++;fBusy=false;sfx.pop();show('home');paintOwl()};
+$('homeBtn').onclick=()=>{fTok++;pTok++;pBusy=false;fBusy=false;sfx.pop();show('home');paintOwl()};
 $('bookBtn').onclick=()=>{sfx.pop();bookPage=null;openBook()};
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 paintSettings();$('starN').textContent=bal();paintOwl();
