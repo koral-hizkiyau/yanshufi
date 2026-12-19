@@ -51,6 +51,26 @@ h1{font-size:30px;margin:6px 0 2px;text-align:center}
 .m2{background:linear-gradient(135deg,#3ddc97,#16a085)}
 .m3{background:linear-gradient(135deg,#4cc9f0,#4361ee)}
 .m4{background:linear-gradient(135deg,#c77dff,#7b2cbf)}
+.m5{background:linear-gradient(135deg,#7bd389,#2a9d8f)}
+.pondBox{width:100%;max-width:760px}
+.pondBox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+#frogG{cursor:pointer}
+.padG{cursor:pointer}
+.padRing{fill:none;stroke-width:5;opacity:0;pointer-events:none}
+.padG.next .padRing{opacity:1;stroke:#ffd23f;animation:ringP 1s ease-in-out infinite}
+.padG.back .padRing{opacity:.85;stroke:#fff;stroke-dasharray:8 7}
+@keyframes ringP{50%{stroke-width:9;opacity:.6}}
+.tutHand{position:fixed;font-size:64px;z-index:45;pointer-events:none;transition:left .7s ease,top .7s ease;transform:translate(-30%,-10%);filter:drop-shadow(0 4px 4px #0004)}
+.tutHand.tap{animation:tap .35s}
+@keyframes tap{50%{transform:translate(-30%,-10%) scale(.8)}}
+.tutBox{background:#fff;border-radius:22px;padding:12px 18px;font-size:22px;font-weight:800;text-align:center;box-shadow:0 5px 0 #0002;max-width:640px;min-height:34px;border:4px solid #7bd389}
+.helpBtn{position:absolute;left:0;top:0}
+.frogHint{font-size:18px;font-weight:700;opacity:.75;text-align:center;min-height:24px}
+@keyframes croak{0%,100%{transform:scale(1)}50%{transform:scale(1.25,0.85)}}
+.ripple{animation:rip .7s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes rip{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+.wiggle{animation:wig .35s}
+@keyframes wig{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .settings{display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:center;margin-top:16px}
 .set{display:flex;flex-direction:column;align-items:center}
 .setLabel{font-size:15px;opacity:.7;margin-bottom:5px;font-weight:700}
@@ -198,6 +218,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
   .owl{font-size:120px}
   h1{font-size:42px}.sub{font-size:23px}
   .modes{grid-template-columns:repeat(2,1fr);gap:20px}
+  .mode.m5{grid-column:1/-1;flex-direction:row;justify-content:center;gap:24px}
   .mode{flex-direction:column;text-align:center;padding:26px 16px;font-size:28px;border-radius:34px}
   .mode .ic{width:100px;height:100px;font-size:62px;border-radius:28px}
   .mode small{font-size:18px}
@@ -222,7 +243,10 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 }
 /* tablet landscape: two columns */
 @media (min-width:900px) and (orientation:landscape){
-  .modes{grid-template-columns:repeat(4,1fr)}
+  .modes{grid-template-columns:repeat(5,1fr);gap:14px}
+  .mode{font-size:22px;padding:20px 10px}
+  .mode .ic{width:84px;height:84px;font-size:52px}
+  .mode small{font-size:15px}
   .game{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;align-content:center}
   .handBox{width:min(40vw,62vh,470px)}
   .opt{font-size:min(9vw,110px)}
@@ -251,6 +275,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
         <div class="seg" id="lvlSeg"><button data-l="0">🐣 קל</button><button data-l="1">🐥 בינוני</button><button data-l="2">🦅 מאתגר</button></div></div>
     </div>
     <div class="modes">
+      <button class="mode m5" data-go="frog"><div class="ic">🐸</div><div>הצפרדע הקופצת<small>קפיצה על כל צירוף!</small></div></button>
       <button class="mode m1" data-go="clap"><div class="ic">✋</div><div>כמה חלקים?<small>מדבקה על אצבע לכל חלק</small></div></button>
       <button class="mode m2" data-go="blend"><div class="ic">🧩</div><div>מחברים חלקים<small>שומעים חלקים, מוצאים תמונה</small></div></button>
       <button class="mode m4" data-go="num"><div class="ic">🔢</div><div>מצאי את המספר<small>איזו מילה עם 3 צירופים?</small></div></button>
@@ -271,7 +296,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
       <div class="count" id="cCount"></div>
       <div class="feedback" id="cFb"></div>
       <button class="bigCheck" id="cCheck"><span class="ck">✔️</span>בדיקה</button>
-      <div class="row">
+      <div class="row" style="margin-top:48px">
         <button class="btn" id="cHear">🔊 שוב</button>
         
         
@@ -301,6 +326,23 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
     </div>
     <div class="side" id="shopList"></div>
   </div></section>
+
+  <section class="screen" id="frog">
+    <div class="prompt" id="fPrompt">קפצי עם הצפרדע – קפיצה על כל צירוף!</div>
+    <div class="tutBox" id="fTut" style="display:none"></div>
+    <div style="display:flex;align-items:center;gap:14px"><div class="bigPic" id="fPic"></div><div class="word" id="fWord"></div></div>
+    <div class="pondBox" id="pond"></div>
+    <div class="frogHint" id="fHint"></div>
+    <div class="chunks" id="fChunks" style="display:none"></div>
+    <div class="feedback" id="fFb"></div>
+    <button class="bigCheck off" id="fCheck"><span class="ck">🏁</span>הגעתי!</button>
+    <div class="row" style="margin-top:48px">
+      <button class="btn" id="fHear">🔊 שוב</button>
+      <button class="btn" id="fHelp">❓ איך משחקים</button>
+      <button class="btn next" id="fNext" style="display:none">⬅️ הבא</button>
+      <button class="btn go" id="fStart" style="display:none">🐸 עכשיו את!</button>
+    </div>
+  </section>
 
   <section class="screen" id="decor">
     <div class="topbar" id="sceneChips"></div>
@@ -439,9 +481,11 @@ const PH={'קיבלת מדבקה חדשה!':'new_sticker','וואו! השלמת 
  'איזו מילה עם צירוף אחד?':'n1','איזו מילה עם שני צירופים?':'n2','איזו מילה עם שלושה צירופים?':'n3','איזו מילה עם ארבעה צירופים?':'n4','איזו מילה עם חמישה צירופים?':'n5'};
 const VOICE={};
 for(const [t,k] of Object.entries(PH))VOICE[t]='ph_'+k+'.mp3';
+const PARTS_OK=new Set(["w000", "w001", "w003", "w004", "w006", "w009", "w010", "w011", "w013", "w014", "w015", "w018", "w020", "w023", "w025", "w026", "w027", "w029", "w031", "w032", "w033", "w035", "w036", "w037", "w038", "w039", "w043", "w045", "w049", "w050", "w051", "w054", "w055", "w059", "w060", "w063", "w065", "w066", "w067", "w070", "w072", "w075", "w077", "w080", "w085", "w086", "w088", "w090", "w091", "w092", "w093", "w095", "w096", "w097", "w103", "w105", "w106", "w107", "w113", "w116", "w120", "w122", "w123", "w125", "w126", "w127", "w002", "w008", "w012", "w019", "w022", "w024", "w034", "w040", "w047", "w048", "w058", "w061", "w062", "w064", "w068", "w069", "w071", "w073", "w079", "w083", "w087", "w098", "w104", "w108", "w110", "w114", "w115", "w118", "w121", "w124", "w005", "w017", "w030", "w042", "w044", "w046", "w078", "w081", "w082", "w089", "w094", "w099", "w100", "w109", "w111", "w112", "w117", "w119", "w007", "w016", "w021", "w028", "w041", "w052", "w053", "w056", "w057", "w074", "w076", "w084", "w101", "w102"]);const FINK={"w001": {"1": "g"}, "w002": {"1": "d"}, "w003": {"1": "l"}, "w004": {"1": "ts"}, "w005": {"1": "v"}, "w006": {"1": "t"}, "w007": {"1": "r"}, "w008": {"1": "s"}, "w009": {"1": "v"}, "w010": {"1": "f"}, "w017": {"2": "v"}, "w018": {"2": "sh"}, "w019": {"2": "v"}, "w020": {"2": "r"}, "w021": {"2": "sh"}, "w022": {"2": "z"}, "w023": {"2": "r"}, "w024": {"2": "ch"}, "w025": {"2": "l"}, "w026": {"2": "r"}, "w027": {"2": "k"}, "w028": {"2": "r"}, "w029": {"2": "l"}, "w030": {"2": "d"}, "w031": {"2": "t"}, "w032": {"2": "n"}, "w033": {"2": "n"}, "w034": {"2": "l"}, "w039": {"1": "r", "3": "r"}, "w040": {"1": "r", "3": "v"}, "w041": {"3": "t"}, "w042": {"3": "t"}, "w043": {"3": "n"}, "w044": {"3": "s"}, "w045": {"3": "d"}, "w046": {"3": "n"}, "w047": {"1": "t"}, "w048": {"3": "s"}, "w049": {"3": "m"}, "w050": {"1": "g"}, "w051": {"4": "m"}, "w052": {"4": "r"}, "w053": {"4": "n"}, "w055": {"2": "r"}, "w058": {"1": "v"}, "w059": {"1": "b"}, "w060": {"1": "r"}, "w061": {"3": "n"}, "w062": {"1": "n", "3": "f"}, "w063": {"2": "sh"}, "w064": {"3": "n"}, "w065": {"1": "r", "3": "n"}, "w066": {"1": "z"}, "w067": {"2": "r"}, "w068": {"1": "r", "3": "z"}, "w070": {"2": "d"}, "w071": {"2": "v"}, "w072": {"2": "l"}, "w074": {"1": "n"}, "w076": {"1": "l", "3": "n"}, "w077": {"2": "n"}, "w078": {"2": "l"}, "w079": {"3": "m"}, "w080": {"2": "s"}, "w081": {"1": "v", "4": "n"}, "w082": {"2": "m"}, "w085": {"2": "v"}, "w086": {"2": "s"}, "w087": {"1": "t"}, "w089": {"2": "sh"}, "w090": {"2": "n"}, "w091": {"1": "f"}, "w092": {"1": "r"}, "w094": {"2": "t"}, "w095": {"2": "l"}, "w096": {"2": "v"}, "w097": {"1": "l"}, "w098": {"3": "n"}, "w099": {"1": "f"}, "w101": {"3": "n"}, "w102": {"1": "r", "4": "t"}, "w103": {"1": "l"}, "w105": {"1": "r", "3": "n"}, "w106": {"2": "v"}, "w107": {"2": "n"}, "w108": {"2": "t"}, "w109": {"2": "g"}, "w110": {"1": "sh"}, "w112": {"2": "d"}, "w113": {"1": "k", "3": "s"}, "w114": {"2": "r"}, "w115": {"1": "v", "4": "t"}, "w116": {"2": "n"}, "w117": {"1": "k", "4": "n"}, "w118": {"1": "ch", "3": "v"}, "w119": {"2": "k", "4": "r"}, "w120": {"2": "k"}, "w121": {"1": "l"}, "w122": {"2": "n"}, "w123": {"2": "n"}, "w124": {"1": "f"}, "w125": {"1": "n"}, "w127": {"2": "f"}};
 W.forEach((w,i)=>{const id='w'+String(i).padStart(3,'0');w.id=id;if(!VOICE[w.say])VOICE[w.say]=id+'.mp3';
-  w.C.forEach((u,j)=>{if(!u.fin&&!VOICE[u.say])VOICE[u.say]=id+'_'+j+'.mp3'})});
+  w.C.forEach((u,j)=>{u.wid=id;u.j=j})});
 const BUF={};let curSrc=null;
+const fv=k=>playVoice('ph_'+k+'.mp3').catch(()=>{});
 async function loadBuf(f){if(BUF[f])return BUF[f];const c=ac();let ab;
   if(window.AUD&&AUD[f]){const bin=atob(AUD[f]);ab=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)ab[i]=bin.charCodeAt(i);ab=ab.buffer}
   else{const r=await fetch('audio/'+f);if(!r.ok)throw new Error('no file');ab=await r.arrayBuffer()}
@@ -473,7 +517,9 @@ function testSound(){
    '<br>• הגבירו את העוצמה ובדקו שהמכשיר לא על מצב שקט.<br>• <b>אייפד:</b> הגדרות ← נגישות ← תוכן מוקרא ← קולות ← עברית ← הורידו קול (כרמית).<br>• <b>אנדרואיד:</b> הגדרות ← נגישות ← המרת טקסט לדיבור ← מנוע Google ← התקינו נתוני קול בעברית.<br>• פתחו בדפדפן Chrome או Safari, לא מתוך אפליקציה אחרת.'},2500);
 }
 function hush(){speakToken++;try{speechSynthesis.cancel()}catch(e){}if(curSrc)try{curSrc.stop()}catch(e){}}
-async function sayUnit(u,rate=.7){if(u.fin){sfx.tick();await sleep(750)}else await speak(u.say,rate)}
+async function sayUnit(u,rate=.7){
+  if(u.fin){const k=FINK[u.wid]&&FINK[u.wid][u.j];if(k){try{await playVoice('c_'+k+'.mp3')}catch(e){}await sleep(120)}else{sfx.tick();await sleep(650)}return}
+  if(PARTS_OK.has(u.wid)){try{await playVoice(u.wid+'_'+u.j+'.mp3')}catch(e){await sleep(500)}}else await sleep(650)}
 
 /* ui */
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));hush()}
@@ -735,7 +781,7 @@ $('cCheck').onclick=clapCheck;$('cNext').onclick=clapNew;
 /* ===== GAME 2: blend ===== */
 let bw=null,bOpts=[],bBusy=false;
 function blendNew(){
-  let p=pool().filter(w=>units(w).length>=2);if(!p.length)p=pool();bw=pick(p);
+  let p=pool().filter(w=>units(w).length>=2&&PARTS_OK.has(w.id));if(!p.length)p=W.filter(w=>PARTS_OK.has(w.id)&&units(w).length>=2);bw=pick(p);
   const others=shuffle(W.filter(w=>w!==bw));const n=units(bw).length;
   const same=others.find(w=>units(w).length===n),diff=others.find(w=>units(w).length!==n&&w!==same);
   bOpts=shuffle([bw,same||others[0],diff||others[1]]);bBusy=false;
@@ -793,11 +839,125 @@ async function soundChoose(i,b){
   if(sBusy)return;const o=sOpts[i];hush();
   if(o===sAns){sBusy=true;b.classList.add('good');sfx.win();confetti();addStar();$('sLetter').textContent=sw.C[0].txt;
     $('sFb').className='feedback ok';$('sFb').textContent=`נכון! שתיהן מתחילות ב-${sw.C[0].txt} 🎉`;
-    await speak(rnd(PRAISE),.9);await speak(sw.say,.75);await speak(o.say,.75);await sleep(200);await speak(sw.C[0].say,.6);$('sNext').style.display='';
+    await speak(rnd(PRAISE),.9);await speak(sw.say,.75);await speak(o.say,.75);await sleep(200);if(PARTS_OK.has(sw.id))await sayUnit(sw.C[0]);$('sNext').style.display='';
   }else{b.classList.add('bad');sfx.hmm();$('sFb').className='feedback hmm';$('sFb').textContent='הממ... נסי שוב 🙂';
     await speak(o.say,.8);await speak('מתחיל אחרת. נסי שוב',.9)}
 }
 $('sHear').onclick=soundRead;$('sNext').onclick=soundNew;$('sPic').onclick=()=>{hush();speak(sw.say,.75)};
+
+/* ===== GAME 5: frog ===== */
+const PADS=[[548,150],[442,156],[336,148],[230,156],[124,150]];const BANK=[650,140];
+let fw=null,fIdx=-1,fBusy=false,fTries=0,fPos=[...BANK],fTok=0,fDone=false,fTut=false;
+function frogSVG(){return `<g id="frogBody">
+  <ellipse cx="0" cy="22" rx="34" ry="9" fill="#00000022"/>
+  <ellipse cx="-24" cy="14" rx="14" ry="9" fill="#3fa34d"/><ellipse cx="24" cy="14" rx="14" ry="9" fill="#3fa34d"/>
+  <ellipse cx="0" cy="0" rx="32" ry="24" fill="#5cc85f"/><ellipse cx="0" cy="8" rx="20" ry="13" fill="#c8f2b5"/>
+  <circle cx="-15" cy="-20" r="12" fill="#5cc85f"/><circle cx="15" cy="-20" r="12" fill="#5cc85f"/>
+  <circle cx="-15" cy="-21" r="8" fill="#fff"/><circle cx="15" cy="-21" r="8" fill="#fff"/>
+  <circle cx="-17" cy="-20" r="4.5" fill="#2d2a4a"/><circle cx="13" cy="-20" r="4.5" fill="#2d2a4a"/>
+  <path d="M-12 -2 q12 10 24 0" stroke="#2d6a35" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="-22" cy="-4" r="3.5" fill="#ff9fb3" opacity=".7"/><circle cx="22" cy="-4" r="3.5" fill="#ff9fb3" opacity=".7"/>
+  <line id="tongue" x1="0" y1="2" x2="0" y2="2" stroke="#ff5d8f" stroke-width="5" stroke-linecap="round"/></g>`}
+function drawPond(){
+  const pads=PADS.map(([x,y],i)=>`<g class="padG" id="pad${i}" data-i="${i}"><ellipse cx="${x}" cy="${y-3}" rx="52" ry="23" class="padRing"/><ellipse cx="${x}" cy="${y}" rx="44" ry="17" fill="#3f9e4a"/><ellipse cx="${x}" cy="${y-3}" rx="44" ry="17" fill="#6cc46f"/>
+    <path d="M${x} ${y-3} L${x+40} ${y-10} L${x+42} ${y-1} Z" fill="#4aa857"/><ellipse cx="${x}" cy="${y-6}" rx="56" ry="34" fill="transparent"/><text id="padT${i}" x="${x}" y="${y+46}" text-anchor="middle" font-size="30" font-weight="800" fill="#2d2a4a"></text></g>`).join('');
+  $('pond').innerHTML=`<svg viewBox="0 30 700 200">
+   <defs><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8f7"/><stop offset="1" stop-color="#4cb0e0"/></linearGradient></defs>
+   <rect x="0" y="95" width="700" height="140" rx="30" fill="url(#wat)"/>
+   <path d="M40 125 q20 -8 40 0 M600 205 q20 -8 40 0 M300 210 q18 -7 36 0" stroke="#ffffff88" stroke-width="3" fill="none"/>
+   <g class="padG" id="pad-1" data-i="-1"><ellipse cx="650" cy="137" rx="46" ry="20" class="padRing"/><path d="M610 95 Q650 70 700 80 L700 235 L640 235 Q600 160 610 95Z" fill="#a8d672"/></g>
+   <path d="M0 80 Q40 70 70 95 Q80 160 50 235 L0 235Z" fill="#a8d672"/>
+   <text x="38" y="98" font-size="44" text-anchor="middle">🌸</text>
+   ${pads}<g id="ripples"></g><text id="fly" x="40" y="60" font-size="34" text-anchor="middle" opacity="0">🪰</text>
+   <g id="frogG" transform="translate(${BANK[0]} ${BANK[1]})">${frogSVG()}</g></svg>`;
+  $('frogG').onclick=()=>{if(!fBusy){tone(180,.12,'sawtooth',.08);tone(140,.14,'sawtooth',.07,.1)}};
+  document.querySelectorAll('#pond .padG').forEach(g=>g.onclick=()=>padTap(+g.dataset.i));
+}
+function hlPads(){document.querySelectorAll('#pond .padG').forEach(g=>{const i=+g.dataset.i;g.classList.toggle('next',!fBusy&&!fDone&&i===fIdx+1);g.classList.toggle('back',!fBusy&&!fDone&&i===fIdx-1)})}
+function wiggleFrog(){const g=$('frogG');g.classList.remove('wiggle');void g.getBBox();g.classList.add('wiggle');sfx.hmm()}
+async function hopTo(i){const tk=fTok;fBusy=true;hlPads();fIdx=i;const pt=i<0?BANK:PADS[i];boing();await animHop(pt);if(tk!==fTok)return;splash();if(i>=0)ripple(...pt);fBusy=false;updF()}
+function padTap(i){if(fBusy||fDone||fTut)return;ac();
+  if(i===fIdx+1&&i<PADS.length)hopTo(i);else if(i===fIdx-1)hopTo(i);else if(i!==fIdx){wiggleFrog();$('fHint').textContent='👆 קופצים רק קפיצה אחת בכל פעם';fv('f_one_step')}}
+function placeFrog(x,y,sx=1,sy=1){$('frogG').setAttribute('transform',`translate(${x} ${y}) scale(${sx} ${sy})`)}
+function animHop(to,ms=420,h=70){const tk=fTok;return new Promise(res=>{const from=[...fPos];const t0=performance.now();
+  (function step(t){let k=Math.min(1,(t-t0)/ms);const x=from[0]+(to[0]-from[0])*k,y=from[1]+(to[1]-from[1])*k-h*4*k*(1-k);
+   const sq=k<.15?1-.25*(1-k/.15):1;placeFrog(x,y,1/sq>1.2?1.2:1/sq,sq);
+   if(tk!==fTok||!$('frogG'))return res();if(k<1)requestAnimationFrame(step);else{fPos=[...to];placeFrog(to[0],to[1]);res()}})(t0)})}
+function ripple(x,y){const g=$('ripples');if(!g)return;const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  e.setAttribute('cx',x);e.setAttribute('cy',y+4);e.setAttribute('rx',40);e.setAttribute('ry',12);e.setAttribute('fill','none');e.setAttribute('stroke','#fff');e.setAttribute('stroke-width','3');e.setAttribute('class','ripple');g.appendChild(e);setTimeout(()=>e.remove(),800)}
+function boing(){tone(300,.08,'triangle',.18);tone(520,.12,'triangle',.15,.06)}
+function splash(){const c=ac();if(!c)return;const b=c.createBuffer(1,c.sampleRate*.18,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2)*.5;
+  const s=c.createBufferSource(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;s.buffer=b;s.connect(f).connect(c.destination);s.start()}
+function updF(){$('fCheck').classList.toggle('off',fIdx<0);$('fCheck').classList.toggle('ready',fIdx>=0);
+  $('fHint').textContent=fIdx<0?'👆 לוחצים על העלה הזוהר כדי לקפוץ':`${fIdx+1} קפיצות ${'🐸'.repeat(fIdx+1)}`;hlPads()}
+async function frogHop(){if(fBusy)return;ac();
+  if(fIdx>=PADS.length-1){const g=$('frogG');g.classList.remove('wiggle');void g.getBBox();g.classList.add('wiggle');sfx.hmm();return}
+  const tk=fTok;fBusy=true;fIdx++;const pad=PADS[fIdx];boing();await animHop(pad);if(tk!==fTok)return;splash();ripple(...pad);fBusy=false;updF()}
+async function frogReset(){fIdx=-1;await animHop(BANK,500,90);updF()}
+function frogNew(){
+  fTok++;fw=pick(pool());fIdx=-1;fTries=0;fBusy=false;fDone=false;fTut=false;fPos=[...BANK];drawPond();
+  $('fPic').textContent=fw.e;$('fWord').textContent=fw.plain;$('fWord').classList.remove('gone');
+  $('fChunks').innerHTML='';$('fFb').textContent='';$('fFb').className='feedback';$('fNext').style.display='none';$('fStart').style.display='none';$('fCheck').style.display='';$('fTut').style.display='none';$('fPrompt').style.display='';
+  updF();
+  st.seen=st.seen||{};if(!st.seen.frog){frogTutorial();return}
+  setTimeout(()=>speak(fw.say,.75),350);
+}
+function padLabels(list,upto){PADS.forEach((_,i)=>{const t=$('padT'+i);if(t)t.textContent=(i<upto&&list[i])?list[i].txt:''})}
+async function flyCatch(){const fly=$('fly');const last=PADS[Math.max(0,fIdx)];if(!fly)return;fly.setAttribute('x',last[0]-50);fly.setAttribute('y',last[1]-70);fly.setAttribute('opacity','1');
+  await sleep(500);const tg=$('tongue');tg.setAttribute('x2',-50);tg.setAttribute('y2',-60);tone(900,.06,'square',.08);await sleep(160);
+  fly.setAttribute('opacity','0');tg.setAttribute('x2',0);tg.setAttribute('y2',2);await animHop([fPos[0],fPos[1]],380,60)}
+async function frogCheck(){
+  if(fBusy||fTut)return;const list=units(fw);
+  if(fIdx<0){wiggleFrog();$('fHint').textContent='👆 קודם קופצים!';fv('f_first_jump');return}
+  fBusy=true;hush();const n=fIdx+1,tk=fTok;const gone=()=>tk!==fTok;
+  if(n===list.length){
+    sfx.win();confetti();addStar();$('fFb').className='feedback ok';$('fFb').textContent=`נכון! ${list.length} צירופים 🎉`;
+    $('fCheck').style.display='none';$('fWord').classList.add('gone');fDone=true;hlPads();
+    for(let i=0;i<list.length;i++){if(gone())return;padLabels(list,i+1);sfx.clap();await sleep(450)}
+    if(gone())return;await flyCatch();if(gone())return;await speak(rnd(PRAISE),.9);if(gone())return;await speak(fw.say,.8);if(gone())return;$('fNext').style.display='';
+  }else{
+    fTries++;sfx.hmm();$('fFb').className='feedback hmm';$('fFb').textContent='כמעט! בואי נקפוץ יחד 🐸';
+    await fv('f_almost');if(gone())return;await frogReset();await sleep(250);
+    for(let i=0;i<list.length;i++){if(gone())return;fIdx=i;boing();await animHop(PADS[i]);if(gone())return;splash();ripple(...PADS[i]);padLabels(list,i+1);await sayUnit(list[i]);await sleep(200)}
+    if(gone())return;updF();await sleep(250);await speak(fw.say,.8);if(gone())return;
+    if(fTries>=2){$('fFb').textContent=`יש ${list.length} צירופים. ממשיכים!`;$('fCheck').style.display='none';$('fNext').style.display='';fDone=true;hlPads()}
+    else{await speak('עַכְשָׁו אַתְּ!');if(gone())return;padLabels(list,0);await frogReset();$('fFb').textContent='עכשיו את! 💪'}
+  }
+  fBusy=false;
+}
+
+async function frogTutorial(){
+  fTok++;const tk=fTok;fTut=true;fBusy=true;fDone=false;
+  const w=W.find(x=>x.plain==='נחש');fw=w;fIdx=-1;fPos=[...BANK];drawPond();
+  $('fPic').textContent=w.e;$('fWord').textContent=w.plain;$('fWord').classList.remove('gone');
+  $('fPrompt').style.display='none';$('fTut').style.display='';$('fCheck').style.display='';$('fNext').style.display='none';$('fStart').style.display='none';
+  $('fFb').textContent='';$('fHint').textContent='';hlPads();
+  const hand=document.createElement('div');hand.className='tutHand';hand.textContent='👆';document.body.appendChild(hand);
+  const gone=()=>tk!==fTok;const say=(t,k)=>{$('fTut').textContent=t;return k?fv(k):Promise.resolve()};
+  const handTo=async el=>{const r=el.getBoundingClientRect();hand.style.left=(r.left+r.width/2)+'px';hand.style.top=(r.top+r.height/2)+'px';await sleep(750);hand.classList.remove('tap');void hand.offsetWidth;hand.classList.add('tap');await sleep(300)};
+  const end=()=>{hand.remove()};
+  try{
+    const pr=$('fPic').getBoundingClientRect();hand.style.left=pr.left+'px';hand.style.top=pr.top+'px';
+    await say('1️⃣ מקשיבים למילה','f_listen');await handTo($('fPic'));await speak(w.say,.75);if(gone())return end();await sleep(400);
+    await say('2️⃣ קופצים קפיצה אחת על כל צירוף','f_jump');await sleep(300);
+    const L=w.C;
+    for(let i=0;i<L.length;i++){if(gone())return end();await handTo(document.querySelector('#pad'+i+' ellipse:nth-of-type(2)'));
+      fIdx=i;boing();await animHop(PADS[i]);splash();ripple(...PADS[i]);padLabels(L,i+1);updF();await sayUnit(L[i]);await sleep(250)}
+    if(gone())return end();
+    await say('3️⃣ טעית? קופצים אחורה','f_back');await sleep(300);
+    await handTo(document.querySelector('#pad'+(fIdx-1)+' ellipse:nth-of-type(2)'));fIdx--;boing();await animHop(PADS[fIdx]);splash();padLabels(L,fIdx+1);updF();await sleep(600);
+    if(gone())return end();
+    await handTo(document.querySelector('#pad'+(fIdx+1)+' ellipse:nth-of-type(2)'));fIdx++;boing();await animHop(PADS[fIdx]);splash();padLabels(L,fIdx+1);updF();await sleep(500);
+    if(gone())return end();
+    await say('4️⃣ ובסוף לוחצים "הגעתי!"','f_arrived');await sleep(200);await handTo($('fCheck'));
+    sfx.win();confetti(60);await flyCatch();if(gone())return end();
+    st.seen=st.seen||{};st.seen.frog=true;save();
+    await say('🎉 עכשיו את!','f_your_turn');end();if(gone())return;await sleep(300);
+    fBusy=false;fTut=false;frogNew();
+  }catch(e){end();fBusy=false;fTut=false}
+}
+$('fCheck').onclick=frogCheck;$('fNext').onclick=frogNew;$('fHear').onclick=()=>{hush();speak(fw.say,.75)};
+$('fHelp').onclick=()=>{if(fBusy&&!fTut)return;hush();frogTutorial()};$('fStart').onclick=()=>{frogNew()};$('fPic').onclick=()=>{hush();speak(fw.say,.75)};
 
 /* ===== GAME 4: number ===== */
 const NUMW=['','צירוף אחד','שני צירופים','שלושה צירופים','ארבעה צירופים','חמישה צירופים'];
@@ -839,10 +999,10 @@ function paintSettings(){document.querySelectorAll('#lvlSeg button').forEach(b=>
   }
 document.querySelectorAll('#lvlSeg button').forEach(b=>b.onclick=()=>{st.level=+b.dataset.l;save();paintSettings();sfx.pop()});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ac();sfx.pop();const g=b.dataset.go;show(g);
-  if(g==='clap')clapNew();if(g==='sound')soundNew();if(g==='blend')blendNew();if(g==='num')numNew();if(g==='decor')decorOpen();if(g==='shop')shopOpen()});
+  if(g==='clap')clapNew();if(g==='sound')soundNew();if(g==='blend')blendNew();if(g==='num')numNew();if(g==='frog')frogNew();if(g==='decor')decorOpen();if(g==='shop')shopOpen()});
 
 $('voiceSel').onchange=e=>{st.voice=e.target.value;save();loadVoices();hush();speak('שָׁלוֹם! אֲנִי יַנְשׁוּפִי')};
-$('homeBtn').onclick=()=>{sfx.pop();show('home');paintOwl()};
+$('homeBtn').onclick=()=>{fTok++;fBusy=false;sfx.pop();show('home');paintOwl()};
 $('bookBtn').onclick=()=>{sfx.pop();bookPage=null;openBook()};
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 paintSettings();$('starN').textContent=bal();paintOwl();
