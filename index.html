@@ -197,6 +197,8 @@ h1{font-size:30px;margin:6px 0 2px;text-align:center}
 @keyframes pzIn{from{transform:scale(.3) translateY(-60px);opacity:0}}
 @media (min-width:700px){.pzWrap{gap:36px}.pzBox{width:min(48vw,380px)}.pzPlate{width:min(28vw,230px)}}
 .pzBox.wig{animation:wig .4s}
+.tutCap{position:fixed;top:max(84px,calc(env(safe-area-inset-top) + 74px));left:50%;transform:translateX(-50%);z-index:58;background:#fff;border:4px solid #7bd389;border-radius:20px;padding:8px 18px;font-size:22px;font-weight:800;color:#2d2a4a;box-shadow:0 6px 0 #0002;white-space:nowrap;pointer-events:none}
+@media (min-width:700px){.tutCap{font-size:28px;top:96px}}
 .bigCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:14px}
 .pCard{border-radius:26px;padding:10px;color:#fff;font-weight:800;box-shadow:0 7px 0 #0002;display:flex;flex-direction:column;gap:8px;align-items:stretch;transition:transform .1s;font-family:inherit}
 .pCard:active{transform:translateY(4px)}
@@ -364,7 +366,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
       <div class="feedback" id="cFb"></div>
       <button class="bigCheck" id="cCheck"><span class="ck">✔️</span>בדיקה</button>
       <div class="row" style="margin-top:48px">
-        <button class="btn" id="cHear">🔊 שוב</button>
+        <button class="btn" id="cHear">🔊 שוב</button><button class="btn" id="cHelp">❓ איך משחקים</button>
         
         
         <button class="btn next" id="cNext" style="display:none">⬅️ הבא</button>
@@ -381,7 +383,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     </div>
     <div class="side">
       <div class="opts" id="bOpts"></div>
-      <div class="row"><button class="btn" id="bHear">🔊 שוב</button><button class="btn next" id="bNext" style="display:none">⬅️ הבא</button></div>
+      <div class="row"><button class="btn" id="bHear">🔊 שוב</button><button class="btn" id="bHelp">❓ איך משחקים</button><button class="btn next" id="bNext" style="display:none">⬅️ הבא</button></div>
     </div>
   </div></section>
 
@@ -403,6 +405,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     <button class="bigCheck off" id="pzCheck"><span class="ck">🍽️</span>מוכן!</button>
     <div class="row" style="margin-top:28px">
       <button class="btn" id="pzHear">🔊 שוב</button>
+      <button class="btn" id="pzHelp">❓ איך משחקים</button>
       <button class="btn next" id="pzNext" style="display:none">⬅️ הבא</button>
     </div>
   </section>
@@ -440,7 +443,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     </div>
     <div class="side">
       <div class="opts" id="nOpts"></div>
-      <div class="row"><button class="btn" id="nHear">🔊 שוב</button><button class="btn next" id="nNext" style="display:none">⬅️ הבא</button></div>
+      <div class="row"><button class="btn" id="nHear">🔊 שוב</button><button class="btn" id="nHelp">❓ איך משחקים</button><button class="btn next" id="nNext" style="display:none">⬅️ הבא</button></div>
     </div>
   </div></section>
 
@@ -453,7 +456,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     </div>
     <div class="side">
       <div class="opts" id="sOpts"></div>
-      <div class="row"><button class="btn" id="sHear">🔊 שוב</button><button class="btn next" id="sNext" style="display:none">⬅️ הבא</button></div>
+      <div class="row"><button class="btn" id="sHear">🔊 שוב</button><button class="btn" id="sHelp">❓ איך משחקים</button><button class="btn next" id="sNext" style="display:none">⬅️ הבא</button></div>
     </div>
   </div></section>
 </div>
@@ -1110,10 +1113,10 @@ function drawPizza(labels){const c=200,R=170;let h=`<svg viewBox="0 0 400 400">$
   $('pzPlate').querySelectorAll('.pzP').forEach(d=>d.onclick=()=>pzBack(+d.dataset.j))}
 function updPz(){pK=pTaken.length;$('pzCheck').classList.toggle('off',pK<1);$('pzCheck').classList.toggle('ready',pK>=1&&!pDone);
   $('pzHint').textContent=pK<1?'👄 אומרים צירוף בקול – ולוקחים פרוסה':`${pK} ${pK===1?'פרוסה':'פרוסות'} בצלחת`}
-function pizzaNew(){pTok++;PZN=LIMITS[st.unit][st.level]<=2?4:6;pw=pick(pool());{const o=TOPK.filter(k=>k!==pTop);pTop=o[Math.floor(Math.random()*o.length)]}pTaken=[];pBusy=false;pDone=false;pTries=0;
+function pizzaNew(first){pTok++;PZN=LIMITS[st.unit][st.level]<=2?4:6;pw=pick(pool());{const o=TOPK.filter(k=>k!==pTop);pTop=o[Math.floor(Math.random()*o.length)]}pTaken=[];pBusy=false;pDone=false;pTries=0;
   $('pzPic').textContent=pw.e;$('pzWord').textContent=pw.plain;$('pzWord').classList.remove('gone');
   $('pzFb').textContent='';$('pzFb').className='feedback';$('pzNext').style.display='none';$('pzCheck').style.display='';
-  drawPizza();updPz();setTimeout(()=>speak(pw.say,.75),350)}
+  drawPizza();updPz();const tk=pTok;setTimeout(async()=>{if(first){await fv('p_take');if(tk!==pTok)return;await sleep(250)}if(tk===pTok)speak(pw.say,.75)},350)}
 function pzTake(i){if(pBusy||pDone)return;ac();if(pTaken.includes(i))return;
   if(pTaken.length>=5){$('pzBox').classList.remove('wig');void $('pzBox').offsetWidth;$('pzBox').classList.add('wig');sfx.hmm();return}
   pTaken.push(i);sfx.pop();drawPizza();updPz()}
@@ -1122,18 +1125,37 @@ function pzBack(j){if(pBusy||pDone)return;pTaken.splice(j,1);sfx.hmm();drawPizza
 async function pzShow(list,tk){const L=list.map(u=>u.txt);pTaken=[];drawPizza();updPz();
   for(let i=0;i<list.length;i++){if(tk!==pTok)return;pTaken.push(pzNext());sfx.pop();drawPizza(L.slice(0,i+1));updPz();await sayUnit(list[i]);await sleep(250)}}
 async function pizzaCheck(){if(pBusy||pDone)return;
-  if(pTaken.length<1){$('pzHint').textContent='👆 קודם לוקחים פרוסה';sfx.hmm();return}
+  if(pTaken.length<1){$('pzHint').textContent='👄 אומרים צירוף בקול – ולוקחים פרוסה';sfx.hmm();hush();fv('p_say');return}
   pBusy=true;hush();const list=units(pw),tk=pTok,gone=()=>tk!==pTok;
   if(pTaken.length===list.length){pDone=true;sfx.win();confetti();addStar();$('pzFb').className='feedback ok';$('pzFb').textContent=`נכון! ${list.length} צירופים 🎉`;$('pzCheck').style.display='none';updPz();
     const L=list.map(u=>u.txt);
     for(let i=0;i<list.length;i++){if(gone())return;drawPizza(L.slice(0,i+1));sfx.clap();await sayUnit(list[i]);await sleep(150)}
     if(gone())return;await speak(rnd(PRAISE),.9);if(gone())return;await speak(pw.say,.8);if(gone())return;$('pzNext').style.display='';pBusy=false;
   }else{pTries++;sfx.hmm();$('pzFb').className='feedback';$('pzFb').textContent=pTaken.length<list.length?'כמעט! צריך עוד פרוסות 🙂':'כמעט! לקחנו יותר מדי פרוסות 🙂';
-    await playVoice('ph_almost.mp3').catch(()=>{});if(gone())return;await sleep(500);
+    await fv('p_almost');if(gone())return;await sleep(400);
     await speak(pw.say,.75);await sleep(250);await pzShow(list,tk);if(gone())return;
     if(pTries>=2){pDone=true;$('pzCheck').style.display='none';$('pzFb').textContent=`ב${pw.plain} יש ${list.length} צירופים`;$('pzNext').style.display='';pBusy=false;updPz();return}
-    await sleep(900);if(gone())return;pTaken=[];drawPizza();$('pzFb').textContent='עכשיו את! 🙂';pBusy=false;updPz()}}
-$('pzCheck').onclick=pizzaCheck;$('pzNext').onclick=pizzaNew;
+    await sleep(700);if(gone())return;pTaken=[];drawPizza();$('pzFb').textContent='עכשיו את! 🙂';updPz();await fv('f_your_turn');if(gone())return;pBusy=false;updPz()}}
+
+async function pizzaTutorial(){pTok++;const tk=pTok,gone=()=>tk!==pTok;pBusy=true;pDone=false;PZN=6;pTaken=[];
+  pw=W.find(x=>x.plain==='גלידה')||pick(pool());$('pzPic').textContent=pw.e;$('pzWord').textContent=pw.plain;
+  $('pzFb').textContent='';$('pzFb').className='feedback';$('pzNext').style.display='none';$('pzCheck').style.display='';drawPizza();updPz();hush();
+  const ov=document.createElement('div');ov.className='tutSkip';ov.innerHTML='<span>👆 נוגעים במסך כדי לדלג</span>';document.body.appendChild(ov);
+  const hand=document.createElement('div');hand.className='tutHand';hand.textContent='👆';document.body.appendChild(hand);
+  const end=()=>{hand.remove();ov.remove()};
+  ov.onclick=()=>{end();pTok++;hush();pBusy=false;pizzaNew()};
+  const handTo=async el=>{const r=el.getBoundingClientRect();hand.style.left=(r.left+r.width/2)+'px';hand.style.top=(r.top+r.height/2)+'px';await sleep(750);hand.classList.remove('tap');void hand.offsetWidth;hand.classList.add('tap');await sleep(300)};
+  try{const pr=$('pzPic').getBoundingClientRect();hand.style.left=pr.left+'px';hand.style.top=pr.top+'px';
+    await fv('p_take');if(gone())return end();await handTo($('pzPic'));await speak(pw.say,.75);if(gone())return end();await sleep(300);
+    const list=units(pw);
+    for(let i=0;i<list.length;i++){if(gone())return end();const si=pzNext(),el=$('pzBox').querySelector(`.sl[data-i="${si}"]`);if(el)await handTo(el);if(gone())return end();
+      pTaken.push(si);sfx.pop();drawPizza();updPz();await sayUnit(list[i]);await sleep(250)}
+    if(gone())return end();await handTo($('pzCheck'));sfx.win();confetti(60);
+    const L=list.map(u=>u.txt);for(let i=0;i<list.length;i++){if(gone())return end();drawPizza(L.slice(0,i+1));await sleep(350)}
+    if(gone())return end();$('pzFb').textContent='עכשיו את! 🙂';await fv('f_your_turn');end();if(gone())return;await sleep(300);pBusy=false;pizzaNew();
+  }catch(e){end();pBusy=false}}
+$('pzHelp').onclick=()=>{if(pBusy)return;pizzaTutorial()};
+$('pzCheck').onclick=pizzaCheck;$('pzNext').onclick=()=>pizzaNew();
 $('pzHear').onclick=()=>{hush();speak(pw.say,.75)};$('pzPic').onclick=()=>{hush();speak(pw.say,.75)};
 
 /* ===== GAME 4: number ===== */
@@ -1171,15 +1193,49 @@ async function numChoose(i,b){
 }
 $('nHear').onclick=numRead;$('nNext').onclick=numNew;
 
+
+/* ===== how-to-play demos for the other games ===== */
+let tutTok=0;
+function runTut(restart,steps){const tk=++tutTok,gone=()=>tk!==tutTok;hush();
+  const ov=document.createElement('div');ov.className='tutSkip';ov.innerHTML='<span>👆 נוגעים במסך כדי לדלג</span>';
+  const hand=document.createElement('div');hand.className='tutHand';hand.textContent='👆';
+  const cap=document.createElement('div');cap.className='tutCap';cap.style.display='none';
+  document.body.append(ov,hand,cap);
+  const end=()=>{ov.remove();hand.remove();cap.remove()};
+  ov.onclick=()=>{tutTok++;end();hush();restart()};
+  const T={gone,
+    say:async(t,k)=>{cap.style.display='';cap.textContent=t;if(k)await fv(k)},
+    to:async el=>{if(!el)return;const r=el.getBoundingClientRect();hand.style.left=(r.left+r.width/2)+'px';hand.style.top=(r.top+r.height/2)+'px';await sleep(750);hand.classList.remove('tap');void hand.offsetWidth;hand.classList.add('tap');await sleep(300)}};
+  hand.style.left='50%';hand.style.top='60%';
+  (async()=>{try{await steps(T);if(gone())return;await T.say('🎉 עכשיו את!','f_your_turn');if(gone())return;end();await sleep(250);if(!gone())restart()}catch(e){end();restart()}})();
+}
+$('cHelp').onclick=()=>{if(cBusy)return;clapNew();cBusy=true;runTut(()=>{cBusy=false;clapNew()},async T=>{await sleep(400);hush();
+  await T.say('1️⃣ מקשיבים למילה','t_listen');if(T.gone())return;await T.to($('palmPic'));await speak(cw.say,.75);if(T.gone())return;
+  await T.say('2️⃣ מדבקה על אצבע לכל צירוף','t_clap');const list=units(cw);
+  for(let i=0;i<list.length;i++){if(T.gone())return;await T.to($('hand').querySelector(`.finger[data-i="${i}"] circle`));stick.add(i);sfx.clap();drawHand();updCount();await sayUnit(list[i]);await sleep(200)}
+  if(T.gone())return;await T.say('3️⃣ ובסוף לוחצים "בדיקה"','t_check');await T.to($('cCheck'));sfx.win();confetti(50);await sleep(500)})};
+$('bHelp').onclick=()=>{if(bBusy)return;blendNew();bBusy=true;runTut(()=>{bBusy=false;blendNew()},async T=>{await sleep(450);hush();
+  await T.say('1️⃣ מקשיבים לחלקים','t_blend_listen');if(T.gone())return;await T.to($('bDots'));await blendRead();if(T.gone())return;
+  await T.say('2️⃣ בוחרים את התמונה של המילה','t_blend_pick');const i=bOpts.indexOf(bw),b=$('bOpts').children[i];await T.to(b);if(T.gone())return;
+  b.classList.add('good');sfx.win();confetti(50);await speak(bw.say,.8);await sleep(300)})};
+$('sHelp').onclick=()=>{if(sBusy)return;soundNew();sBusy=true;runTut(()=>{sBusy=false;soundNew()},async T=>{await sleep(450);hush();
+  await T.say('1️⃣ מקשיבים למילה ולתמונות','t_snd_listen');if(T.gone())return;await T.to($('sPic'));await soundRead();if(T.gone())return;
+  await T.say('2️⃣ בוחרים מי שמתחיל אותו דבר','t_snd_pick');const i=sOpts.indexOf(sAns),b=$('sOpts').children[i];await T.to(b);if(T.gone())return;
+  b.classList.add('good');sfx.win();confetti(50);$('sLetter').textContent=sw.C[0].txt;await speak(sw.say,.75);await speak(sAns.say,.75);await sleep(300)})};
+$('nHelp').onclick=()=>{if(nBusy)return;numNew();nBusy=true;runTut(()=>{nBusy=false;numNew()},async T=>{await sleep(450);hush();
+  await T.say('1️⃣ מסתכלים על המספר','t_num_look');if(T.gone())return;await T.to($('nBig'));await sleep(300);
+  await T.say('2️⃣ בוחרים מילה עם אותו מספר','t_num_pick');if(T.gone())return;await numRead();if(T.gone())return;const i=nOpts.indexOf(nAns),b=$('nOpts').children[i];await T.to(b);if(T.gone())return;
+  b.classList.add('good');sfx.win();confetti(50);await sayChunks(nAns,nAns.C,$('nChunks'),false,true);await sleep(300)})};
+
 /* nav */
 function paintSettings(){document.querySelectorAll('#lvlSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.l===st.level));
   }
 document.querySelectorAll('#lvlSeg button').forEach(b=>b.onclick=()=>{st.level=+b.dataset.l;save();paintSettings();sfx.pop()});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ac();sfx.pop();const g=b.dataset.go;show(g);
-  if(g==='clap')clapNew();if(g==='sound')soundNew();if(g==='blend')blendNew();if(g==='num')numNew();if(g==='frog')frogNew();if(g==='pizza')pizzaNew();if(g==='decor')decorOpen();if(g==='shop')shopOpen()});
+  if(g==='clap')clapNew();if(g==='sound')soundNew();if(g==='blend')blendNew();if(g==='num')numNew();if(g==='frog')frogNew();if(g==='pizza')pizzaNew(true);if(g==='decor')decorOpen();if(g==='shop')shopOpen()});
 
 $('voiceSel').onchange=e=>{st.voice=e.target.value;save();loadVoices();hush();speak('שָׁלוֹם! אֲנִי יַנְשׁוּפִי')};
-$('homeBtn').onclick=()=>{fTok++;pTok++;pBusy=false;fBusy=false;sfx.pop();show('home');paintOwl()};
+$('homeBtn').onclick=()=>{fTok++;pTok++;pBusy=false;tutTok++;document.querySelectorAll('.tutSkip,.tutHand,.tutCap').forEach(e=>e.remove());cBusy=bBusy=sBusy=nBusy=false;fBusy=false;sfx.pop();show('home');paintOwl()};
 $('bookBtn').onclick=()=>{sfx.pop();bookPage=null;openBook()};
 $('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 paintSettings();$('starN').textContent=bal();paintOwl();
