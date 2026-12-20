@@ -1430,7 +1430,7 @@ function monsterNew(){moTok++;moV++;moMode=!moForceHead&&st.level>=2&&Math.rando
   $('moItems').innerHTML=moItemsArr.map((it,i)=>`<button class="moItem" id="moI${i}" data-i="${i}"><span class="e">${it.w.e}</span><span class="w">${it.w.plain}</span></button>`).join('');
   $('moItems').querySelectorAll('.moItem').forEach(b=>b.onclick=()=>moPick(+b.dataset.i));
   $('moFb').textContent='';$('moFb').className='feedback';$('moNext').style.display='none';moDraw('idle');if(moSilent)moSilent=false;else setTimeout(moRead,350)}
-async function moRead(full){hush();const tk=moTok;await sayLN(moL);if(tk!==moTok)return;if(full||moFirstQ||moMode!==moLastMode){moFirstQ=false;moLastMode=moMode;await sleep(250);await playVoice(moMode==='head'?'ph_mo_q.mp3':'ph_mo_q2.mp3').catch(()=>{})}if(tk!==moTok)return;if(tk!==moTok)return;await sleep(200);moDraw('open');await sleep(700);if(tk===moTok&&!moBusy)moDraw('idle')}
+async function moRead(full){hush();const tk=moTok;if(full||moFirstQ||moMode!==moLastMode){moFirstQ=false;moLastMode=moMode;await playVoice(moMode==='head'?'ph_mo_q.mp3':'ph_mo_q2.mp3').catch(()=>{});if(tk!==moTok)return;await sleep(250)}await sayLN(moL);if(tk!==moTok)return;if(tk!==moTok)return;await sleep(200);moDraw('open');await sleep(700);if(tk===moTok&&!moBusy)moDraw('idle')}
 async function moFlyTo(i){const b=$('moI'+i),box=$('moBox').getBoundingClientRect(),r=b.querySelector('.e').getBoundingClientRect();const el=document.createElement('div');el.className='moFly';el.textContent=moItemsArr[i].w.e;
   el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+r.height/2)+'px';document.body.appendChild(el);b.classList.add('gone');
   const dx=box.left+box.width/2-(r.left+r.width/2),dy=box.top+box.height*.6-(r.top+r.height/2);
