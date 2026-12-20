@@ -65,6 +65,7 @@ h1{font-size:30px;margin:6px 0 2px;text-align:center}
 @keyframes tap{50%{transform:translate(-30%,-10%) scale(.8)}}
 .tutBox{background:#fff;border-radius:22px;padding:12px 18px;font-size:22px;font-weight:800;text-align:center;box-shadow:0 5px 0 #0002;max-width:640px;min-height:34px;border:4px solid #7bd389}
 .helpBtn{position:absolute;left:0;top:0}
+.qBtn{font-size:30px!important;width:64px!important;height:64px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .frogHint{font-size:18px;font-weight:700;opacity:.75;text-align:center;min-height:24px}
 @keyframes croak{0%,100%{transform:scale(1)}50%{transform:scale(1.25,0.85)}}
 .ripple{animation:rip .7s ease-out forwards;transform-box:fill-box;transform-origin:center}
@@ -420,7 +421,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
       <div class="feedback" id="cFb"></div>
       <button class="bigCheck" id="cCheck"><span class="ck">✔️</span>בדיקה</button>
       <div class="row" style="margin-top:48px">
-        <button class="btn" id="cHear">🔊 שוב</button><button class="btn" id="cHelp">❓ איך משחקים</button>
+        <button class="btn qBtn" id="cHear" aria-label="שוב">🔊</button><button class="btn qBtn" id="cHelp" aria-label="איך משחקים">❓</button>
         
         
         <button class="btn next" id="cNext" style="display:none">⬅️ הבא</button>
@@ -437,7 +438,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     </div>
     <div class="side">
       <div class="opts" id="bOpts"></div>
-      <div class="row"><button class="btn" id="bHear">🔊 שוב</button><button class="btn" id="bHelp">❓ איך משחקים</button><button class="btn next" id="bNext" style="display:none">⬅️ הבא</button></div>
+      <div class="row"><button class="btn qBtn" id="bHear" aria-label="שוב">🔊</button><button class="btn qBtn" id="bHelp" aria-label="איך משחקים">❓</button><button class="btn next" id="bNext" style="display:none">⬅️ הבא</button></div>
     </div>
   </div></section>
 
@@ -456,7 +457,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     <div class="trainBox" id="tTrain"></div>
     <div class="feedback" id="tFb"></div>
     <div class="row" style="margin-top:28px">
-      <button class="btn" id="tHear">🔊 שוב</button><button class="btn" id="tHelp">❓ איך משחקים</button>
+      <button class="btn qBtn" id="tHear" aria-label="שוב">🔊</button><button class="btn qBtn" id="tHelp" aria-label="איך משחקים">❓</button>
       <button class="btn next" id="tNext" style="display:none">⬅️ הבא</button>
     </div>
   </section>
@@ -467,7 +468,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     <div class="moItems" id="moItems"></div>
     <div class="feedback" id="moFb"></div>
     <div class="row" style="margin-top:20px">
-      <button class="btn" id="moHear">🔊 שוב</button><button class="btn" id="moHelp">❓ איך משחקים</button>
+      <button class="btn qBtn" id="moHear" aria-label="שוב">🔊</button><button class="btn qBtn" id="moHelp" aria-label="איך משחקים">❓</button>
       <button class="btn next" id="moNext" style="display:none">⬅️ הבא</button>
     </div>
   </section>
@@ -480,8 +481,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     <div class="feedback" id="pzFb"></div>
     <button class="bigCheck off" id="pzCheck"><span class="ck">🍽️</span>מוכן!</button>
     <div class="row" style="margin-top:28px">
-      <button class="btn" id="pzHear">🔊 שוב</button>
-      <button class="btn" id="pzHelp">❓ איך משחקים</button>
+      <button class="btn qBtn" id="pzHear" aria-label="שוב">🔊</button>
+      <button class="btn qBtn" id="pzHelp" aria-label="איך משחקים">❓</button>
       <button class="btn next" id="pzNext" style="display:none">⬅️ הבא</button>
     </div>
   </section>
@@ -496,8 +497,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     <div class="feedback" id="fFb"></div>
     <button class="bigCheck off" id="fCheck"><span class="ck">🏁</span>הגעתי!</button>
     <div class="row" style="margin-top:48px">
-      <button class="btn" id="fHear">🔊 שוב</button>
-      <button class="btn" id="fHelp">❓ איך משחקים</button>
+      <button class="btn qBtn" id="fHear" aria-label="שוב">🔊</button>
+      <button class="btn qBtn" id="fHelp" aria-label="איך משחקים">❓</button>
       <button class="btn next" id="fNext" style="display:none">⬅️ הבא</button>
       <button class="btn go" id="fStart" style="display:none">🐸 עכשיו את!</button>
     </div>
@@ -519,7 +520,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     </div>
     <div class="side">
       <div class="opts" id="nOpts"></div>
-      <div class="row"><button class="btn" id="nHear">🔊 שוב</button><button class="btn" id="nHelp">❓ איך משחקים</button><button class="btn next" id="nNext" style="display:none">⬅️ הבא</button></div>
+      <div class="row"><button class="btn qBtn" id="nHear" aria-label="שוב">🔊</button><button class="btn qBtn" id="nHelp" aria-label="איך משחקים">❓</button><button class="btn next" id="nNext" style="display:none">⬅️ הבא</button></div>
     </div>
   </div></section>
 
@@ -532,7 +533,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:55}
     </div>
     <div class="side">
       <div class="opts" id="sOpts"></div>
-      <div class="row"><button class="btn" id="sHear">🔊 שוב</button><button class="btn" id="sHelp">❓ איך משחקים</button><button class="btn next" id="sNext" style="display:none">⬅️ הבא</button></div>
+      <div class="row"><button class="btn qBtn" id="sHear" aria-label="שוב">🔊</button><button class="btn qBtn" id="sHelp" aria-label="איך משחקים">❓</button><button class="btn next" id="sNext" style="display:none">⬅️ הבא</button></div>
     </div>
   </div></section>
 </div>
